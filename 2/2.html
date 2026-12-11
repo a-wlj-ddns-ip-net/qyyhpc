@@ -1,497 +1,468 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>东莞市工贸企业隐患排查操作手册（粉尘涉爆类）— 排查指引与自查清单</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>东莞市工贸企业隐患排查操作手册（粉尘涉爆类）- 在线查阅与自查系统</title>
+<!-- 引入 PDF.js (CDN) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <style>
-  :root {
-    --primary: #1b4d89;
-    --primary-dark: #123561;
-    --accent: #d97706;
-    --danger: #b91c1c;
-    --danger-bg: #fef2f2;
-    --warning-bg: #fffbeb;
-    --success: #047857;
-    --success-bg: #ecfdf5;
-    --bg: #f4f6f9;
-    --card: #ffffff;
-    --text: #1f2937;
-    --muted: #6b7280;
-    --border: #e5e7eb;
-    --shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.6;
-  }
-  header {
-    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
-    color: #fff;
-    padding: 24px 20px;
-    box-shadow: var(--shadow);
-  }
-  .header-inner {
-    max-width: 1200px;
-    margin: 0 auto;
-  }
-  header h1 {
-    font-size: 1.5rem;
-    font-weight: 700;
-    margin-bottom: 6px;
-  }
-  header p {
-    font-size: 0.9rem;
-    opacity: 0.9;
-  }
-  .container {
-    max-width: 1200px;
-    margin: 20px auto 48px;
-    padding: 0 16px;
-  }
-  .toolbar {
-    background: var(--card);
-    border-radius: 10px;
-    padding: 16px;
-    margin-bottom: 18px;
-    box-shadow: var(--shadow);
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .search-box {
-    flex: 1 1 280px;
-    position: relative;
-  }
-  .search-box input {
-    width: 100%;
-    padding: 10px 14px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    font-size: 0.95rem;
-    outline: none;
-  }
-  .search-box input:focus {
-    border-color: var(--primary);
-  }
-  .tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 18px;
-  }
-  .tab-btn {
-    padding: 8px 14px;
-    border: 1px solid var(--border);
-    background: var(--card);
-    color: var(--text);
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 0.9rem;
-    font-weight: 500;
-    transition: all 0.15s ease;
-  }
-  .tab-btn:hover {
-    border-color: var(--primary);
-    color: var(--primary);
-  }
-  .tab-btn.active {
-    background: var(--primary);
-    color: #fff;
-    border-color: var(--primary);
-  }
-  .stats-bar {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 12px;
-    margin-bottom: 18px;
-  }
-  .stat-card {
-    background: var(--card);
-    border-radius: 10px;
-    padding: 14px 16px;
-    box-shadow: var(--shadow);
-    border-left: 4px solid var(--primary);
-  }
-  .stat-card.major { border-left-color: var(--danger); }
-  .stat-card.ok { border-left-color: var(--success); }
-  .stat-card .num { font-size: 1.4rem; font-weight: 700; }
-  .stat-card .label { font-size: 0.82rem; color: var(--muted); }
-  .section-panel {
-    display: none;
-  }
-  .section-panel.active {
-    display: block;
-  }
-  .card-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-    gap: 14px;
-  }
-  .card {
-    background: var(--card);
-    border-radius: 10px;
-    padding: 16px;
-    box-shadow: var(--shadow);
-    border: 1px solid var(--border);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-  }
-  .card.major-card {
-    border-top: 3px solid var(--danger);
-  }
-  .badge {
-    display: inline-block;
-    font-size: 0.75rem;
-    font-weight: 600;
-    padding: 2px 8px;
-    border-radius: 999px;
-    margin-bottom: 8px;
-  }
-  .badge-major { background: var(--danger-bg); color: var(--danger); }
-  .badge-cat { background: #eff6ff; color: var(--primary); }
-  .card h3 {
-    font-size: 1rem;
-    margin-bottom: 8px;
-    color: var(--text);
-  }
-  .card .desc {
-    font-size: 0.88rem;
-    color: #374151;
-    margin-bottom: 10px;
-  }
-  .card .basis {
-    font-size: 0.78rem;
-    color: var(--muted);
-    background: #f9fafb;
-    padding: 8px 10px;
-    border-radius: 6px;
-    margin-bottom: 12px;
-  }
-  .check-row {
-    display: flex;
-    gap: 8px;
-    padding-top: 10px;
-    border-top: 1px dashed var(--border);
-    font-size: 0.85rem;
-  }
-  .check-row label {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    cursor: pointer;
-    padding: 4px 8px;
-    border-radius: 6px;
-    background: #f9fafb;
-  }
-  .check-row input[type="radio"]:checked + span {
-    font-weight: 700;
-  }
-  .info-box {
-    background: var(--card);
-    border-radius: 10px;
-    padding: 18px;
-    box-shadow: var(--shadow);
-    margin-bottom: 14px;
-  }
-  .info-box h2 {
-    font-size: 1.1rem;
-    color: var(--primary-dark);
-    margin-bottom: 10px;
-    padding-bottom: 6px;
-    border-bottom: 1px solid var(--border);
-  }
-  .info-box ul, .info-box ol {
-    padding-left: 20px;
-  }
-  .info-box li {
-    margin-bottom: 6px;
-    font-size: 0.92rem;
-  }
-  .btn {
-    padding: 8px 14px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    background: #fff;
-    cursor: pointer;
-    font-size: 0.86rem;
-  }
-  .btn-primary {
-    background: var(--primary);
-    color: #fff;
-    border-color: var(--primary);
-  }
-  .btn-danger {
-    background: #fff;
-    color: var(--danger);
-    border-color: #fca5a5;
-  }
-  @media print {
-    header, .toolbar, .tabs, .no-print { display: none !important; }
-    .section-panel { display: block !important; margin-bottom: 24px; }
-    body { background: #fff; }
-    .card, .info-box { box-shadow: none; break-inside: avoid; }
-  }
+:root {
+  --primary: #1d4ed8; --primary-hover: #1e40af; --bg: #f1f5f9; --panel: #ffffff;
+  --border: #e2e8f0; --text: #1e293b; --muted: #64748b;
+  --danger: #dc2626; --success: #16a34a; --warning: #d97706;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--text); height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+/* SECTION: header */
+header { height: 56px; background: #0f172a; color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; gap: 12px; flex-shrink: 0; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; white-space: nowrap; }
+.brand span.badge { background: var(--primary); font-size: 12px; padding: 2px 8px; border-radius: 4px; }
+.toolbar { display: flex; align-items: center; gap: 8px; }
+.btn { background: #1e293b; color: #f8fafc; border: 1px solid #334155; padding: 6px 12px; border-radius: 6px; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; transition: 0.15s; }
+.btn:hover { background: #334155; }
+.btn-primary { background: var(--primary); border-color: var(--primary); }
+.btn-primary:hover { background: var(--primary-hover); }
+.btn-success { background: var(--success); border-color: var(--success); }
+.page-control { display: flex; align-items: center; gap: 6px; background: #1e293b; padding: 4px 10px; border-radius: 6px; font-size: 13px; }
+.page-control input { width: 48px; background: #0f172a; border: 1px solid #475569; color: #fff; text-align: center; border-radius: 4px; padding: 2px; }
+/* SECTION: layout */
+.main-container { display: flex; flex: 1; overflow: hidden; }
+aside.sidebar-left { width: 290px; background: var(--panel); border-right: 1px solid var(--border); display: flex; flex-direction: column; flex-shrink: 0; }
+.search-box { padding: 12px; border-bottom: 1px solid var(--border); }
+.search-input-wrap { display: flex; gap: 6px; }
+.search-input-wrap input { flex: 1; padding: 7px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; outline: none; }
+.search-input-wrap input:focus { border-color: var(--primary); }
+.index-status { font-size: 11px; color: var(--muted); margin-top: 6px; }
+.tabs { display: flex; border-bottom: 1px solid var(--border); }
+.tab { flex: 1; text-align: center; padding: 9px; font-size: 13px; cursor: pointer; color: var(--muted); border-bottom: 2px solid transparent; }
+.tab.active { color: var(--primary); font-weight: 600; border-bottom-color: var(--primary); }
+.nav-list { flex: 1; overflow-y: auto; padding: 8px; }
+.nav-group-title { font-size: 12px; font-weight: 700; color: var(--muted); padding: 8px 8px 4px; margin-top: 4px; }
+.nav-item { padding: 8px 10px; border-radius: 6px; font-size: 13px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px; }
+.nav-item:hover { background: #f1f5f9; }
+.nav-item.active { background: #eff6ff; color: var(--primary); font-weight: 600; }
+.nav-item span.pg { font-size: 11px; color: var(--muted); background: #f1f5f9; padding: 1px 6px; border-radius: 10px; }
+.search-result-item { padding: 8px 10px; border-bottom: 1px solid var(--border); cursor: pointer; font-size: 12px; }
+.search-result-item:hover { background: #f8fafc; }
+.search-result-item .res-head { font-weight: 600; color: var(--primary); margin-bottom: 3px; }
+.search-result-item mark { background: #fef08a; padding: 0 2px; }
+/* SECTION: viewer */
+main.pdf-viewer { flex: 1; background: #cbd5e1; overflow: auto; display: flex; flex-direction: column; align-items: center; padding: 20px; position: relative; }
+#canvas-wrapper { background: #fff; box-shadow: 0 4px 20px rgba(0,0,0,0.18); position: relative; }
+canvas { display: block; }
+.empty-state { margin: auto; text-align: center; background: #fff; padding: 36px 48px; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.08); max-width: 460px; }
+.empty-state h3 { margin-bottom: 10px; font-size: 18px; }
+.empty-state p { color: var(--muted); font-size: 13px; line-height: 1.6; margin-bottom: 18px; }
+/* SECTION: right panel */
+aside.sidebar-right { width: 320px; background: var(--panel); border-left: 1px solid var(--border); display: flex; flex-direction: column; flex-shrink: 0; }
+.check-header { padding: 12px 14px; border-bottom: 1px solid var(--border); font-weight: 600; font-size: 14px; display: flex; justify-content: space-between; align-items: center; }
+.check-body { padding: 14px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 12px; }
+.form-group label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+.form-group input, .form-group textarea, .form-group select { width: 100%; padding: 7px 9px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; font-family: inherit; }
+.status-radios { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.status-btn { padding: 7px 4px; text-align: center; border: 1px solid var(--border); border-radius: 6px; font-size: 12px; cursor: pointer; background: #f8fafc; }
+.status-btn.active.ok { background: #dcfce7; border-color: var(--success); color: var(--success); font-weight: 600; }
+.status-btn.active.bad { background: #fee2e2; border-color: var(--danger); color: var(--danger); font-weight: 600; }
+.status-btn.active.na { background: #e2e8f0; border-color: #64748b; color: #334155; font-weight: 600; }
+.record-list { border-top: 1px solid var(--border); padding-top: 10px; margin-top: 4px; }
+.record-item { background: #f8fafc; border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; margin-bottom: 8px; font-size: 12px; cursor: pointer; }
+.record-item:hover { border-color: var(--primary); }
+.tag-bad { color: var(--danger); font-weight: 700; }
+.tag-ok { color: var(--success); font-weight: 700; }
 </style>
 </head>
 <body>
+
 <header>
-  <div class="header-inner">
-    <h1>东莞市工贸企业隐患排查操作手册（粉尘涉爆类）</h1>
-    <p>依据应急管理部令第6号、第10号及 GB 15577-2018、AQ 4273-2016 等法规标准整理 · 排查指引与现场核查辅助页面</p>
+  <div class="brand">
+    <span>东莞市工贸企业隐患排查操作手册（粉尘涉爆类）</span>
+    <span class="badge">PDF 直读版</span>
+  </div>
+  <div class="toolbar">
+    <div class="page-control">
+      <button class="btn" onclick="prevPage()" style="padding:2px 8px;">◀</button>
+      <span>第 <input type="number" id="page-num" value="1" min="1" onchange="jumpToInputPage()" /> / <span id="page-count">--</span> 页</span>
+      <button class="btn" onclick="nextPage()" style="padding:2px 8px;">▶</button>
+    </div>
+    <button class="btn" onclick="changeZoom(-0.2)">缩小 -</button>
+    <span id="zoom-level" style="font-size:12px;min-width:42px;text-align:center;">120%</span>
+    <button class="btn" onclick="changeZoom(0.2)">放大 +</button>
+    <label class="btn btn-primary" style="cursor:pointer;">
+      📂 打开本地 PDF
+      <input type="file" id="file-input" accept="application/pdf" style="display:none;" />
+    </label>
   </div>
 </header>
 
-<div class="container">
-  <div class="stats-bar">
-    <div class="stat-card">
-      <div class="label">已收录排查条目</div>
-      <div class="num" id="statTotal">0</div>
-    </div>
-    <div class="stat-card major">
-      <div class="label">重大事故隐患项</div>
-      <div class="num" id="statMajor">0</div>
-    </div>
-    <div class="stat-card ok">
-      <div class="label">已核查条目</div>
-      <div class="num" id="statChecked">0</div>
-    </div>
-    <div class="stat-card major">
-      <div class="label">标记存在隐患</div>
-      <div class="num" id="statHazard">0</div>
-    </div>
-  </div>
-
-  <div class="toolbar no-print">
+<div class="main-container">
+  <!-- SECTION: 左侧导航与检索 -->
+  <aside class="sidebar-left">
     <div class="search-box">
-      <input type="text" id="searchInput" placeholder="搜索排查要点、隐患现象、工艺或标准依据（如：泄爆、正压、20区、木粉、铝镁、喷粉）...">
+      <div class="search-input-wrap">
+        <input type="text" id="search-input" placeholder="搜索关键词（如：泄爆、隔爆阀、铝镁）..." onkeydown="if(event.key==='Enter') searchText()" />
+        <button class="btn btn-primary" onclick="searchText()">搜索</button>
+      </div>
+      <div class="index-status" id="index-status">正在等待加载 PDF...</div>
     </div>
-    <div style="display:flex; gap:8px; flex-wrap:wrap;">
-      <button class="btn btn-primary" onclick="window.print()">打印 / 导出记录</button>
-      <button class="btn btn-danger" onclick="resetChecks()">清空核查记录</button>
+    <div class="tabs">
+      <div class="tab active" id="tab-toc" onclick="switchTab('toc')">手册目录</div>
+      <div class="tab" id="tab-search" onclick="switchTab('search')">搜索结果 (<span id="res-count">0</span>)</div>
     </div>
-  </div>
+    <div class="nav-list" id="toc-panel"></div>
+    <div class="nav-list" id="search-panel" style="display:none;">
+      <div style="color:var(--muted);font-size:12px;padding:12px;text-align:center;">输入关键词并回车检索全书</div>
+    </div>
+  </aside>
 
-  <div class="tabs no-print" id="tabBar">
-    <button class="tab-btn active" data-tab="overview">编制说明与流程</button>
-    <button class="tab-btn" data-tab="major">1. 粉尘爆炸重大隐患</button>
-    <button class="tab-btn" data-tab="general">2. 通用防爆要求</button>
-    <button class="tab-btn" data-tab="metal">3. 铝镁等金属粉尘</button>
-    <button class="tab-btn" data-tab="wood">4. 木材加工行业</button>
-    <button class="tab-btn" data-tab="coating">5. 静电粉末喷涂</button>
-    <button class="tab-btn" data-tab="grain">6. 粮食/饲料加工</button>
-    <button class="tab-btn" data-tab="basic">安全基础管理</button>
-  </div>
-
-  <!-- 概览与流程 -->
-  <div class="section-panel active" id="panel-overview">
-    <div class="info-box">
-      <h2>检查流程与过程控制</h2>
-      <ol>
-        <li><strong>人员组成：</strong>由相关政府部门执法人员或委托第三方专业机构组织专家组实施检查，通常需当地执法部门陪同，确保结果可追溯。</li>
-        <li><strong>首次会议：</strong>企业主要负责人介绍组织机构与职责、安全管理制度、操作规程、教育培训、现场安全管理、隐患排查与治理等情况。</li>
-        <li><strong>资料审查：</strong>对照材料清单核查书面制度、台账、记录及防爆装置有效性证明文件或检测报告。</li>
-        <li><strong>现场核查：</strong>做好个人安全防护，必要时携带仪器检测，对照手册排查内容如实记录问题。</li>
-        <li><strong>末次会议：</strong>总结反馈现场核查情况，提交检查记录表至相应政府部门。</li>
-      </ol>
+  <!-- SECTION: 中间 PDF 渲染区 -->
+  <main class="pdf-viewer" id="viewer-container">
+    <div class="empty-state" id="fallback-box" style="display:none;">
+      <h3>未自动检测到同目录 manual.pdf</h3>
+      <p>
+        如果您是直接双击打开本 HTML 文件，受浏览器安全策略限制无法自动读取同目录文件。<br/>
+        请点击下方按钮直接选择《东莞市工贸企业隐患排查操作手册（粉尘涉爆类）.pdf》，或将本网页部署到 Web 服务器（如 Nginx / Apache / 虚拟主机）。
+      </p>
+      <label class="btn btn-primary" style="padding:10px 20px;font-size:14px;">
+        选择 PDF 文件立即浏览
+        <input type="file" accept="application/pdf" onchange="handleFileSelect(event)" style="display:none;" />
+      </label>
     </div>
-    <div class="info-box">
-      <h2>企业迎检常见材料清单</h2>
-      <ul>
-        <li>安全生产管理机构组织架构图</li>
-        <li>粉尘爆炸风险辨识评估和管控资料</li>
-        <li>粉尘爆炸事故隐患排查治理台账与记录</li>
-        <li>粉尘作业岗位安全操作规程</li>
-        <li>粉尘防爆专项安全生产教育和培训记录</li>
-        <li>粉尘清理制度和清扫记录</li>
-        <li>除尘系统和相关安全设施设备运行维护及检维修管理记录</li>
-        <li>粉尘爆炸事故专项应急预案及演练记录</li>
-        <li>爆炸防护措施/设备合格证明、有效性证明文件或检测报告（如泄爆/隔爆装置证明、泄压计算书、火花探测系统证明等）</li>
-      </ul>
+    <div id="canvas-wrapper" style="display:none;">
+      <canvas id="pdf-canvas"></canvas>
     </div>
-  </div>
+  </main>
 
-  <!-- 动态排查面板 -->
-  <div class="section-panel" id="panel-major"><div class="card-grid" id="grid-major"></div></div>
-  <div class="section-panel" id="panel-general"><div class="card-grid" id="grid-general"></div></div>
-  <div class="section-panel" id="panel-metal"><div class="card-grid" id="grid-metal"></div></div>
-  <div class="section-panel" id="panel-wood"><div class="card-grid" id="grid-wood"></div></div>
-  <div class="section-panel" id="panel-coating"><div class="card-grid" id="grid-coating"></div></div>
-  <div class="section-panel" id="panel-grain"><div class="card-grid" id="grid-grain"></div></div>
-  <div class="section-panel" id="panel-basic"><div class="card-grid" id="grid-basic"></div></div>
+  <!-- SECTION: 右侧现场隐患自查随手记 -->
+  <aside class="sidebar-right">
+    <div class="check-header">
+      <span>📋 当前页排查记录</span>
+      <button class="btn btn-success" onclick="exportCSV()" style="padding:4px 8px;font-size:12px;">导出台账</button>
+    </div>
+    <div class="check-body">
+      <div class="form-group">
+        <label>企业/车间名称</label>
+        <input type="text" id="company-name" placeholder="输入受检企业或车间名称" onchange="saveMeta()" />
+      </div>
+      <div class="form-group">
+        <label>第 <span id="record-page-label">1</span> 页核查结论</label>
+        <div class="status-radios">
+          <div class="status-btn ok" id="st-ok" onclick="setPageStatus('合格')">✅ 合格</div>
+          <div class="status-btn bad" id="st-bad" onclick="setPageStatus('存在隐患')">❌ 存在隐患</div>
+          <div class="status-btn na" id="st-na" onclick="setPageStatus('不适用')">➖ 不适用</div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>隐患描述 / 现场备注</label>
+        <textarea id="page-note" rows="3" placeholder="记录现场具体位置、隐患详情或整改要求..." oninput="saveCurrentRecord()"></textarea>
+      </div>
+      <div class="record-list">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <span style="font-size:12px;font-weight:700;color:var(--muted);">已记录条目 (<span id="total-records">0</span>)</span>
+          <span style="font-size:11px;color:var(--danger);cursor:pointer;" onclick="clearRecords()">清空记录</span>
+        </div>
+        <div id="records-container"></div>
+      </div>
+    </div>
+  </aside>
 </div>
 
 <script>
-const ITEMS = [
-  // 1. 粉尘爆炸重大事故隐患
-  { id: "m1", cat: "major", major: true, title: "重大隐患之一：非框架多层建筑设置粉尘爆炸危险场所", desc: "粉尘爆炸危险场所是否设置在砖混、砖木、砖拱等非框架结构的多层建（构）筑物内。", basis: "《工贸企业粉尘防爆安全规定》第14条；《工贸企业重大事故隐患判定标准》第11条第1项；GB 15577-2018 第5.1条" },
-  { id: "m2", cat: "major", major: true, title: "重大隐患之一：粉尘危险场所内设人员聚集场所", desc: "粉尘爆炸危险场所内是否设置了可能存在人员聚集的员工宿舍、会议室、办公室、休息室等。", basis: "《工贸企业粉尘防爆安全规定》第14条；《工贸企业重大事故隐患判定标准》第11条第1项；GB 15577-2018 第5.1条" },
-  { id: "m3", cat: "major", major: true, title: "重大隐患之二：不同类别粉尘共用除尘系统", desc: "混合后可能发生加剧爆炸危险反应（如铝热反应）的不同类别粉尘是否共用一套除尘系统。", basis: "《工贸企业粉尘防爆安全规定》第15条；《工贸企业重大事故隐患判定标准》第11条第2项；GB 15577-2018 第8.1.1条；AQ 4273-2016 第4.6条" },
-  { id: "m4", cat: "major", major: true, title: "重大隐患之二：可燃性粉尘与可燃气体共用除尘系统", desc: "可燃性粉尘与可燃气体（含蒸汽）是否共用一套除尘系统。", basis: "《工贸企业粉尘防爆安全规定》第15条；《工贸企业重大事故隐患判定标准》第11条第2项；GB 15577-2018 第8.1.2条；AQ 4273-2016 第4.6条" },
-  { id: "m5", cat: "major", major: true, title: "重大隐患之二：不同建（构）筑物共用除尘系统", desc: "两栋或者两栋以上独立的建（构）筑物内产尘点是否共用一套除尘系统。", basis: "《工贸企业粉尘防爆安全规定》第15条；《工贸企业重大事故隐患判定标准》第11条第2项；GB 15577-2018 第8.1.4条" },
-  { id: "m6", cat: "major", major: true, title: "重大隐患之二：不同防火分区共用除尘系统", desc: "同一建（构）筑物不同防火分区的产尘点是否共用一套除尘系统。", basis: "《工贸企业粉尘防爆安全规定》第15条；《工贸企业重大事故隐患判定标准》第11条第2项；GB 15577-2018 第8.1.4条" },
-  { id: "m7", cat: "major", major: true, title: "重大隐患之三：干式除尘器箱体无控爆措施", desc: "干式除尘系统除尘器箱体是否采取泄爆、惰化、抑爆等任一种控爆措施。", basis: "《工贸企业粉尘防爆安全规定》第15条；《工贸企业重大事故隐患判定标准》第11条第3项；GB 15577-2018 第7.1.3条；AQ 4273-2016 第4.2条" },
-  { id: "m8", cat: "major", major: true, title: "重大隐患之三：仅用观察窗/清扫/检修孔作泄爆", desc: "干式除尘系统是否仅采用观察窗、清扫孔、检修孔作为泄爆措施。", basis: "《工贸企业粉尘防爆安全规定》第15条；《工贸企业重大事故隐患判定标准》第11条第3项；GB 15577-2018 第7.1.3条；AQ 4273-2016 第4.2条" },
-  { id: "m9", cat: "major", major: true, title: "重大隐患之三：泄爆面积不符合标准要求", desc: "干式除尘系统泄爆面积是否经过核算并符合标准规定要求（不得偏小）。", basis: "《工贸企业粉尘防爆安全规定》第15条；《工贸企业重大事故隐患判定标准》第11条第3项；GB 15577-2018 第7.1.3条；AQ 4273-2016 第4.2条" },
-  { id: "m10", cat: "major", major: true, title: "重大隐患之三：泄爆片/泄爆门不规范或被封死", desc: "是否采用规范泄爆片或经测试验证合格的泄爆门，泄爆口不得被盲板封死或使用自制铝板替代。", basis: "《工贸企业粉尘防爆安全规定》第15条；《工贸企业重大事故隐患判定标准》第11条第3项；GB 15577-2018 第7.1.3条；AQ 4273-2016 第4.2条" },
-  { id: "m11", cat: "major", major: true, title: "重大隐患之三：室内干式除尘器直接泄爆在室内", desc: "室内干式除尘系统是否直接泄爆在室内，或采用无焰泄爆装置/泄爆导管引出室外。", basis: "《工贸企业粉尘防爆安全规定》第15条；《工贸企业重大事故隐患判定标准》第11条第3项；GB 15577-2018 第7.1.3条；AQ 4273-2016 第4.2条" },
-  { id: "m12", cat: "major", major: true, title: "重大隐患之三：室内泄爆导管不短直或超3米", desc: "室内干式除尘系统泄爆导管是否短而直，长度是否小于3m。", basis: "《工贸企业粉尘防爆安全规定》第15条；《工贸企业重大事故隐患判定标准》第11条第3项；GB 15577-2018 第7.1.3条；AQ 4273-2016 第4.2条" },
-  { id: "m13", cat: "major", major: true, title: "重大隐患之三：气体惰化无氧含量在线监测报警", desc: "干式除尘系统采取气体惰化措施时，是否采取氧含量在线监测报警措施。", basis: "《工贸企业粉尘防爆安全规定》第15条；《工贸企业重大事故隐患判定标准》第11条第3项" },
-  { id: "m14", cat: "major", major: true, title: "重大隐患之三：抑爆剂不适用于所处理粉尘", desc: "干式除尘系统采取抑爆措施时，抑爆装置所使用的抑爆剂是否适用于所处理的粉尘。", basis: "《工贸企业粉尘防爆安全规定》第15条；《工贸企业重大事故隐患判定标准》第11条第3项；GB 15577-2018 第7.1.3条；AQ 4273-2016 第4.2条" },
-  { id: "m15", cat: "major", major: true, title: "重大隐患之四：铝镁锌钛等金属粉尘采用正压除尘", desc: "铝、镁、锌、钛等金属或者金属合金产生的可燃性粉尘除尘系统是否采用正压除尘方式（应采用负压除尘）。", basis: "《工贸企业粉尘防爆安全规定》第15条；《工贸企业重大事故隐患判定标准》第11条第4项；GB 15577-2018 第8.1.7条；AQ 4273-2016 第4.5条" },
-  { id: "m16", cat: "major", major: true, title: "重大隐患之四：其他粉尘正压吹送无火花探测消除", desc: "其他可燃性粉尘除尘系统采用正压吹送粉尘时，是否在风机与除尘器箱体之间采取火花探测及消除等防范点燃源措施。", basis: "《工贸企业粉尘防爆安全规定》第15条；《工贸企业重大事故隐患判定标准》第11条第4项；GB 15577-2018 第8.1.7条；AQ 4273-2016 第4.5条" },
-  { id: "m17", cat: "major", major: true, title: "重大隐患之五：采用重力沉降室除尘", desc: "除尘系统是否采用重力沉降室除尘。", basis: "《工贸企业粉尘防爆安全规定》第15条；《工贸企业重大事故隐患判定标准》第11条第4项；GB 15577-2018 第8.4.2条；AQ 4273-2016 第4.1条" },
-  { id: "m18", cat: "major", major: true, title: "重大隐患之五：砖混/混凝土干式巷道作除尘风道", desc: "除尘系统是否采用砖混或者混凝土砌筑的干式巷道作为除尘风道。", basis: "《工贸企业粉尘防爆安全规定》第15条；《工贸企业重大事故隐患判定标准》第11条第5项；GB 15577-2018 第8.3.2条；AQ 4273-2016 第4.1条" },
-  { id: "m19", cat: "major", major: true, title: "重大隐患之六：铝镁金属/木质粉尘干式除尘无锁气卸灰", desc: "铝镁等金属粉尘、木质粉尘的干式除尘系统是否规范设置锁气卸灰装置。", basis: "《工贸企业粉尘防爆安全规定》第15条；《工贸企业重大事故隐患判定标准》第11条第6项" },
-  { id: "m20", cat: "major", major: true, title: "重大隐患之七：20区场所未采用或规范安装粉尘防爆电气", desc: "被划分为20区的除尘器、收尘仓等粉尘爆炸危险场所内是否采用适用的粉尘防爆型电气设备，且设备及线路安装、紧固件、布线符合防爆要求。", basis: "《工贸企业重大事故隐患判定标准》第11条第7项；GB 15577-2018 第6.3.4条；AQ 4273-2016 第10.1、10.2条" },
-  { id: "m21", cat: "major", major: true, title: "重大隐患之八：粉碎/研磨/造粒前无去铁石等杂物装置或失效", desc: "粉碎、研磨、造粒等易产生机械点燃源的工艺设备前，是否设置铁、石等杂物去除装置，且装置有效（如定期清理的永磁筒、去石机）。", basis: "《工贸企业粉尘防爆安全规定》第16条；《工贸企业重大事故隐患判定标准》第11条第8项；GB 15577-2018 第6.4.2条" },
-  { id: "m22", cat: "major", major: true, title: "重大隐患之八：木制品砂光机风管无火花探测消除或失效", desc: "木制品加工企业与砂光机连接的风管是否设置火花探测消除装置，且装置有效（通电、水压/供水正常、探测与熄灭距离符合要求）。", basis: "《工贸企业重大事故隐患判定标准》第14条；GB 15577-2018 第6.4.5、10.3条；AQ 4228-2012 第6.2.1.2条；AQ 4273-2016 第13.3条" },
-  { id: "m23", cat: "major", major: true, title: "重大隐患之九：遇湿自燃金属粉尘场所无通风/防氢气积聚措施", desc: "铝粉、镁粉、铝镁合金粉等遇湿自燃金属粉尘收集、堆放、储存场所是否采取通风、防潮防水及监测报警等防止氢气积聚措施。", basis: "《工贸企业粉尘防爆安全规定》第18条；《工贸企业重大事故隐患判定标准》第11条第9项" },
-  { id: "m24", cat: "major", major: true, title: "重大隐患之十：未制定或落实粉尘清理制度致积尘严重", desc: "是否制定粉尘清理制度并按要求及时清理粉尘（明确清扫部位、规范填写记录），防止作业现场及设备积尘。", basis: "《工贸企业粉尘防爆安全规定》第18条；《工贸企业重大事故隐患判定标准》第11条第10项；GB 15577-2018 第9.4条" },
+// SECTION: PDF.js worker
+pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
-  // 2. 粉尘防爆安全通用要求
-  { id: "g1", cat: "general", major: false, title: "厂房/车间泄压设施设置", desc: "检查有爆炸危险的厂房或车间是否设置了泄压设施，宜采用轻质屋面板、轻质墙体和易于泄压的门、窗等。", basis: "GB 15577-2018 第5.2条；GB 55037-2022 第2.1.7条" },
-  { id: "g2", cat: "general", major: false, title: "泄压设施朝向避开人员与主通道", desc: "检查泄压设施是否避开人员密集场所和主要交通道路。", basis: "GB 15577-2018 第5.2条；GB 50016-2014（2018年版）第3.6.3条" },
-  { id: "g3", cat: "general", major: false, title: "安全疏散通道与出口", desc: "检查粉尘爆炸危险场所是否设有安全疏散通道，其中至少有一个直通室外的安全出口。", basis: "GB 15577-2018 第5.5条；GB 55037-2022 第7.2.1条" },
-  { id: "g4", cat: "general", major: false, title: "连通设备/管道隔爆装置设置与合规", desc: "通过管道相互连通的粉尘爆炸危险设备设施是否设置隔爆装置；核查检测/认证证书、说明书、安装距离、水平安装及平衡锤/隔爆板有效性。", basis: "《工贸企业粉尘防爆安全规定》第17条；GB 15577-2018 第7.5.1条；AQ 4273-2016 第9.3条" },
-  { id: "g5", cat: "general", major: false, title: "除尘器箱体材质要求", desc: "检查除尘器箱体是否采用钢质金属材料，若采用其他材料是否选用阻燃材料且采取防静电措施，不应选用铝质金属材料。", basis: "AQ 4273-2016 第4.3条" },
-  { id: "g6", cat: "general", major: false, title: "等电位连接、法兰跨接与防静电接地", desc: "检查除尘器导电部件是否等电位连接并可靠接地、接地电阻符合要求，管道连接法兰是否跨接。", basis: "AQ 4273-2016 第5.1.3条；GB 15577-2018 第6.3.2条" },
-  { id: "g7", cat: "general", major: false, title: "风管材质、圆形截面、清灰口与积尘控制", desc: "风管宜用钢质金属且采用圆形管道；水平风管每6m及弯管夹角大于45°处设清灰口；风管内无堵塞及厚度大于1mm积尘。", basis: "AQ 4273-2016 第7.1.2、7.2.3条；GB 15577-2018 第8.3.2、8.3.3、8.3.4条" },
-  { id: "g8", cat: "general", major: false, title: "厂房内干式除尘器独立房间与防火分隔", desc: "干式除尘器安装在厂房内时，是否位于建筑物外墙处单独房间内，间隔墙耐火极限是否不低于3h。", basis: "GB 15577-2018 第8.4.3条" },
-  { id: "g9", cat: "general", major: false, title: "其他干式除尘器锁气卸灰、压差报警与防雷", desc: "除铝镁和木质粉尘外干式除尘器设锁气卸灰装置；干式袋式除尘器设进出风口压差监测报警；室外除尘器设防雷保护。", basis: "AQ 4273-2016 第5.1.4、11.1、11.7条；GB 15577-2018 第8.4.3、8.4.4条；GB 50057-2010" },
-  { id: "g10", cat: "general", major: false, title: "湿式除尘器流量/水压/液位报警、通风与供水", desc: "湿式除尘器设流量、水压及液位监测报警（低于设定值声光报警），有喷淋水及过滤水；铝镁粉尘湿式循环水池/过滤箱及装置不应密闭，保持良好通风。", basis: "AQ 4273-2016 第5.2.2、5.2.5条；GB 15577-2018 第8.4.10条" },
-
-  // 3. 铝镁等金属粉尘企业防爆安全要求
-  { id: "me1", cat: "metal", major: false, title: "金属打磨车间防火分隔", desc: "镁、铝制品打磨车间应采用耐火极限不低于3h的防火隔墙与其他部位分隔，其他粉尘不低于2h；门窗采用乙级防火门窗（确有困难可用防火卷帘）。", basis: "AQ 4272-2016 第6.1条；GB 50016-2014（2018年版）第6.2.3条" },
-  { id: "me2", cat: "metal", major: false, title: "铝镁金属粉尘灭火器材与禁用用水", desc: "铝镁金属粉尘爆炸危险区域应采用D类或冷金属灭火器材、干砂等覆盖剂灭火，不得采用水基灭火器和水灭火。", basis: "AQ 4272-2016 第7.2条；GB 15577-2018 第6.6.1、6.6.3条" },
-  { id: "me3", cat: "metal", major: false, title: "铝镁加工场所除尘方式要求", desc: "铝镁等金属制品加工过程产生可燃性金属粉尘场所宜采用湿法除尘。", basis: "AQ 4273-2016 第4.1条；GB 15577-2018 第8.1.8条" },
-  { id: "me4", cat: "metal", major: false, title: "21区打磨抛光电气设备与防爆布线", desc: "铝镁等金属制品打磨、抛光作业区域为21区，电气设备选粉尘防爆型；导管布线采用螺纹连接（禁倒扣）、多余进出线口用弹性密封垫和金属盲板堵封，电机进线口等处设防爆挠性连接管。", basis: "AQ 4272-2016 第8.2条；AQ 3009-2007 第6.1.1.3.2、6.1.1.3.10、6.1.1.3.13、6.1.2.1.7条；GB 15577-2018 第6.3.3、6.3.4条" },
-
-  // 4. 木材加工行业粉尘防爆安全要求
-  { id: "w1", cat: "wood", major: false, title: "禁止使用绝缘管（如PVC管）", desc: "木材加工气力输送及除尘管道系统不应使用绝缘管（如PVC管）。", basis: "AQ 4273-2016 第7.2.1条；GB 15577-2018 第8.3.2条；AQ 4228-2012 第6.2.2.2条" },
-  { id: "w2", cat: "wood", major: false, title: "木粉尘干式除尘器室外布置与单机除尘器间距", desc: "木粉尘干式除尘系统应设置在室外，不应设在建筑物屋顶；风量小于8640 m³/h的单机滤袋除尘器设在室内时，距出口、人员日常操作处及相互间最小距离均至少6m。", basis: "AQ 4228-2012 第6.2.5.6条" },
-  { id: "w3", cat: "wood", major: false, title: "木粉尘储仓/料仓泄爆口", desc: "具有爆燃危险的木粉尘储仓或料仓应配备可将爆燃泄放到安全区域的泄爆口。", basis: "AQ 4228-2012 第7.3条；GB/T 15605-2008 第5.2.2条" },
-
-  // 5. 静电粉末喷涂行业粉尘防爆安全要求
-  { id: "c1", cat: "coating", major: false, title: "自动喷粉室报警、自动灭火与联锁断气断电", desc: "在自动喷粉室内，应安装可靠的报警装置和自动灭火系统，发生火灾时能自动切断供气系统和电源。", basis: "GB 15607-2008 第4.5.3条" },
-  { id: "c2", cat: "coating", major: false, title: "粉末静电喷涂与喷漆作业区隔离", desc: "粉末静电喷涂作业与喷漆作业不宜设置在同一作业区内；喷粉室不应兼作喷漆室。", basis: "GB 15607-2008 第4.4.1、4.4.5条" },
-  { id: "c3", cat: "coating", major: false, title: "喷粉室及风管光滑无积粉与喷枪间距", desc: "喷粉室室体及通风管道内壁应光滑无凹凸缘、不积聚粉末并导入回收装置；静电喷枪电极与工件、室壁、导流板、挂具、运载装置等间距不小于250mm。", basis: "GB 15607-2008 第5.1.2、5.1.4条" },
-  { id: "c4", cat: "coating", major: false, title: "粉末回收系统清粉与泄压装置", desc: "过滤式回收装置采用有效清粉装置，不采用易积聚粉末的折叠式结构；粉末回收装置及高效过滤器设置将爆炸压力引向安全位置的泄压装置。", basis: "GB 15607-2008 第6.4.3、6.4.4条" },
-  { id: "c5", cat: "coating", major: false, title: "喷粉区涂料存放限量与人员防护操作", desc: "喷粉区只允许存放当班所需粉末涂料量；自动喷粉系统运行时除补喷工位持枪者手臂外人体各部分不应进入喷室；穿戴防静电工作服、鞋、帽，不戴手套及金属饰物。", basis: "GB 15607-2008 第7.1、8.8、8.12条" },
-
-  // 6. 粮食加工、饲料加工行业粉尘防爆安全要求
-  { id: "gr1", cat: "grain", major: false, title: "饲料卸粮坑（20区）防爆电气与布线", desc: "饲料卸粮坑粉尘爆炸危险场所划分为20区，电气设备和布线应符合粉尘防爆安全要求。", basis: "GB 19081-2008 第7.1条" },
-  { id: "gr2", cat: "grain", major: false, title: "斗式提升机泄爆、打滑跑偏保护与非金属畚斗", desc: "斗式提升机设泄爆口（机头顶部无焰泄爆或引出室外且导管≤3m）；设打滑、跑偏等安全保护装置；畚斗禁止采用金属材质，宜采用工程塑料。", basis: "GB 19081-2008 第8.2.1、8.2.2、8.2.4条；GB 17440-2008 第5.2.2.1条、附录A" },
-  { id: "gr3", cat: "grain", major: false, title: "埋刮板输送机断链监控装置", desc: "埋刮板输送机是否设置了断链监控装置。", basis: "GB 19081-2008 第8.5条；GB 17440-2008 附录A" },
-
-  // 安全基础管理
-  { id: "b1", cat: "basic", major: false, title: "粉尘防爆安全生产责任制", desc: "明确主要负责人、相关部门负责人、车间负责人及粉尘作业岗位人员粉尘防爆安全职责。", basis: "《安全生产法》第4条；《工贸企业粉尘防爆安全规定》第6条" },
-  { id: "b2", cat: "basic", major: false, title: "双重预防机制与粉尘爆炸风险辨识评估管控", desc: "辨识粉尘爆炸危险场所、数量、位置、危险区域及危险因素，评估风险并落实分级管控措施。", basis: "《安全生产法》第4条；《工贸企业粉尘防爆安全规定》第4、11条；GB 15577-2018 第4.1条" },
-  { id: "b3", cat: "basic", major: false, title: "粉尘爆炸事故隐患排查治理", desc: "制定粉尘防爆安全检查表并定期检查（企业每季度至少1次，车间/工段每月至少1次），及时治理隐患。", basis: "《工贸企业粉尘防爆安全规定》第12条；GB 15577-2018 第4.1条" },
-  { id: "b4", cat: "basic", major: false, title: "粉尘作业岗位安全操作规程", desc: "操作规程应包含防范粉尘爆炸的安全作业和应急处置措施等内容。", basis: "《工贸企业粉尘防爆安全规定》第8条；GB 15577-2018 第4.2条" },
-  { id: "b5", cat: "basic", major: false, title: "安全生产教育培训制度与专项培训", desc: "建立教育培训制度并开展粉尘防爆专项培训，未经教育培训合格不得上岗作业。", basis: "《安全生产法》第28条；《工贸企业粉尘防爆安全规定》第8条；GB 15577-2018 第4.4条" },
-  { id: "b6", cat: "basic", major: false, title: "检维修审批、安全防护装置维保与防爆工具", desc: "检维修作业履行审批手续；抑爆、泄爆、隔爆及火花探测器等安全装置定期检验检查维护并记录；检修使用防爆工具，禁止使用铁质工具。", basis: "《工贸企业粉尘防爆安全规定》第17、19条；GB 15577-2018 第10.1、10.2、10.3、10.5条" },
-  { id: "b7", cat: "basic", major: false, title: "粉尘爆炸事故应急预案与演练", desc: "编制粉尘爆炸事故（专项）应急预案并定期开展应急演练。", basis: "《工贸企业粉尘防爆安全规定》第10条；GB 15577-2018 第4.5条" }
+// 手册核心目录映射（PDF实际页码 = 手册页码 + 2）
+const MANUAL_TOC = [
+  { group: "总则与基础指引", items: [
+    { title: "封面与目录", page: 1 },
+    { title: "一、编制说明与依据", page: 3 },
+    { title: "二、术语和定义（干式/湿式除尘器）", page: 5 },
+    { title: "术语：框架结构、防火分区、泄压泄爆", page: 14 },
+    { title: "术语：隔爆、锁气卸灰、负压/正压除尘", page: 16 },
+    { title: "术语：20区、粉尘防爆型电气设备", page: 20 },
+    { title: "三、检查流程", page: 23 },
+    { title: "四、材料清单", page: 24 },
+    { title: "五、排查要点", page: 25 }
+  ]},
+  { group: "六、(一) 安全基础管理排查指引表", items: [
+    { title: "安全生产责任制", page: 26 },
+    { title: "双重预防机制建设", page: 28 },
+    { title: "粉尘爆炸风险辨识评估和管控", page: 29 },
+    { title: "粉尘爆炸事故隐患排查治理", page: 30 },
+    { title: "粉尘作业岗位安全操作规程", page: 31 },
+    { title: "安全教育培训制度与持证上岗", page: 32 },
+    { title: "除尘系统设施运行维护与检维修", page: 35 },
+    { title: "粉尘爆炸事故应急处置和救援", page: 38 }
+  ]},
+  { group: "六、(二)1 粉尘爆炸重大事故隐患", items: [
+    { title: "隐患之一 危险场所设于砖混等非框架结构建筑", page: 40 },
+    { title: "隐患之二 不同类别粉尘共用一套除尘系统", page: 43 },
+    { title: "隐患之三 干式除尘系统未采取泄爆/惰化/抑爆", page: 47 },
+    { title: "隐患之四 金属粉尘除尘系统采用正压除尘", page: 59 },
+    { title: "隐患之五 除尘系统采用重力沉降室除尘", page: 63 },
+    { title: "隐患之六 金属/木质粉尘未设锁气卸灰装置", page: 66 },
+    { title: "隐患之七 20区未用适用的粉尘防爆型电气", page: 68 },
+    { title: "隐患之八 粉碎研磨设备前未设铁石杂物去除", page: 71 },
+    { title: "隐患之九 遇湿自燃金属粉尘未防氢气积聚", page: 78 },
+    { title: "隐患之十 未制定或未落实粉尘清理制度", page: 81 }
+  ]},
+  { group: "六、(二)2 粉尘防爆安全通用要求", items: [
+    { title: "建筑物的结构及布局", page: 84 },
+    { title: "隔爆", page: 87 },
+    { title: "除尘系统一般要求", page: 92 },
+    { title: "干式除尘系统要求", page: 100 },
+    { title: "湿式除尘系统要求", page: 105 }
+  ]},
+  { group: "六、(二)3 铝镁等金属粉尘企业", items: [
+    { title: "打磨车间防火要求", page: 112 },
+    { title: "灭火", page: 116 },
+    { title: "除尘要求", page: 118 },
+    { title: "电气防爆安全要求", page: 120 }
+  ]},
+  { group: "六、(二)4 木材加工行业", items: [
+    { title: "气力输送及除尘系统要求", page: 125 },
+    { title: "储存设施要求", page: 130 }
+  ]},
+  { group: "六、(二)5 静电粉末喷涂行业", items: [
+    { title: "防火要求", page: 132 },
+    { title: "场所要求", page: 133 },
+    { title: "喷粉室及其相连管道要求", page: 134 },
+    { title: "回收系统要求", page: 137 },
+    { title: "粉末涂料的贮存要求", page: 138 },
+    { title: "操作要求", page: 139 }
+  ]},
+  { group: "六、(二)6 粮食加工、饲料加工行业", items: [
+    { title: "卸粮坑要求", page: 141 },
+    { title: "斗式提升机要求", page: 143 },
+    { title: "埋刮板输送机要求", page: 148 }
+  ]}
 ];
 
-const STORAGE_KEY = "dg_dust_check_v1";
-let checkState = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-let activeTab = "overview";
+let pdfDoc = null;
+let currentPage = 1;
+let currentScale = 1.2;
+let pageRendering = false;
+let pageNumPending = null;
+let pageTexts = [];
+// 记录键与 1.html 分开，避免同一站点下两份手册的页码记录互相覆盖
+let records = JSON.parse(localStorage.getItem('dg_safety_records_dust') || '{}');
 
-function saveState() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(checkState));
-  updateStats();
-}
-
-function updateStats() {
-  document.getElementById("statTotal").textContent = ITEMS.length;
-  document.getElementById("statMajor").textContent = ITEMS.filter(i => i.major).length;
-  const vals = Object.values(checkState);
-  document.getElementById("statChecked").textContent = vals.filter(v => v === "ok" || v === "hazard").length;
-  document.getElementById("statHazard").textContent = vals.filter(v => v === "hazard").length;
-}
-
-function renderCards() {
-  const kw = document.getElementById("searchInput").value.trim().toLowerCase();
-  const grids = document.querySelectorAll(".card-grid");
-  grids.forEach(g => g.innerHTML = "");
-
-  ITEMS.forEach(item => {
-    const matchText = !kw ||
-      item.title.toLowerCase().includes(kw) ||
-      item.desc.toLowerCase().includes(kw) ||
-      item.basis.toLowerCase().includes(kw);
-
-    if (!matchText) return;
-
-    const targetGrid = kw ? document.getElementById("grid-" + activeTab) : document.getElementById("grid-" + item.cat);
-    if (!targetGrid && !kw) return;
-
-    const container = kw ? document.getElementById("grid-" + (activeTab === "overview" ? "major" : activeTab)) : targetGrid;
-    if (!container) return;
-
-    const cur = checkState[item.id] || "";
-    const card = document.createElement("div");
-    card.className = "card" + (item.major ? " major-card" : "");
-    card.innerHTML = `
-      <div>
-        <span class="badge ${item.major ? "badge-major" : "badge-cat"}">${item.major ? "重大事故隐患" : "排查要点"}</span>
-        <h3>${item.title}</h3>
-        <div class="desc">${item.desc}</div>
-        <div class="basis"><strong>检查依据：</strong>${item.basis}</div>
+// SECTION: 初始化目录与缓存
+function initUI() {
+  const tocPanel = document.getElementById('toc-panel');
+  tocPanel.innerHTML = MANUAL_TOC.map(sec => `
+    <div class="nav-group-title">${sec.group}</div>
+    ${sec.items.map(item => `
+      <div class="nav-item" data-page="${item.page}" onclick="goToPage(${item.page})">
+        <span>${item.title}</span>
+        <span class="pg">P.${item.page}</span>
       </div>
-      <div class="check-row no-print">
-        <label><input type="radio" name="chk_${item.id}" value="ok" ${cur === "ok" ? "checked" : ""} onchange="setCheck('${item.id}', 'ok')"><span>符合</span></label>
-        <label><input type="radio" name="chk_${item.id}" value="hazard" ${cur === "hazard" ? "checked" : ""} onchange="setCheck('${item.id}', 'hazard')"><span style="color:#b91c1c;">存在隐患</span></label>
-        <label><input type="radio" name="chk_${item.id}" value="na" ${cur === "na" ? "checked" : ""} onchange="setCheck('${item.id}', 'na')"><span>不涉及</span></label>
+    `).join('')}
+  `).join('');
+  document.getElementById('company-name').value = localStorage.getItem('dg_safety_company') || '';
+  renderRecordList();
+}
+
+// SECTION: 加载 PDF
+async function loadPDF(source) {
+  try {
+    document.getElementById('fallback-box').style.display = 'none';
+    document.getElementById('index-status').textContent = '正在加载 PDF 文档...';
+    const loadingTask = pdfjsLib.getDocument(source);
+    pdfDoc = await loadingTask.promise;
+    document.getElementById('page-count').textContent = pdfDoc.numPages;
+    document.getElementById('page-num').max = pdfDoc.numPages;
+    document.getElementById('canvas-wrapper').style.display = 'block';
+    renderPage(1);
+    buildSearchIndex();
+  } catch (err) {
+    console.warn('自动加载失败，显示手动选择界面:', err);
+    document.getElementById('fallback-box').style.display = 'block';
+    document.getElementById('index-status').textContent = '请手动选择 PDF 文件';
+  }
+}
+
+// SECTION: 全文索引
+async function buildSearchIndex() {
+  pageTexts = [];
+  const total = pdfDoc.numPages;
+  for (let i = 1; i <= total; i++) {
+    const page = await pdfDoc.getPage(i);
+    const textContent = await page.getTextContent();
+    const str = textContent.items.map(item => item.str).join('');
+    pageTexts.push({ page: i, text: str });
+    if (i % 15 === 0 || i === total) {
+      document.getElementById('index-status').textContent = `全文索引已就绪 (${i}/${total} 页)`;
+    }
+  }
+}
+
+// SECTION: 渲染页面
+function renderPage(num) {
+  pageRendering = true;
+  pdfDoc.getPage(num).then(page => {
+    const viewport = page.getViewport({ scale: currentScale });
+    const canvas = document.getElementById('pdf-canvas');
+    const ctx = canvas.getContext('2d');
+    canvas.height = viewport.height;
+    canvas.width = viewport.width;
+    const renderTask = page.render({ canvasContext: ctx, viewport: viewport });
+    renderTask.promise.then(() => {
+      pageRendering = false;
+      if (pageNumPending !== null) { renderPage(pageNumPending); pageNumPending = null; }
+    });
+  });
+  currentPage = num;
+  document.getElementById('page-num').value = num;
+  document.getElementById('record-page-label').textContent = num;
+  document.getElementById('viewer-container').scrollTop = 0;
+  syncRightPanel();
+}
+
+function queueRenderPage(num) {
+  if (pageRendering) { pageNumPending = num; } else { renderPage(num); }
+}
+function goToPage(num) {
+  if (!pdfDoc) return;
+  const target = Math.max(1, Math.min(pdfDoc.numPages, parseInt(num, 10) || 1));
+  queueRenderPage(target);
+}
+function prevPage() { if (currentPage > 1) goToPage(currentPage - 1); }
+function nextPage() { if (pdfDoc && currentPage < pdfDoc.numPages) goToPage(currentPage + 1); }
+function jumpToInputPage() { goToPage(document.getElementById('page-num').value); }
+function changeZoom(delta) {
+  if (!pdfDoc) return;
+  currentScale = Math.max(0.6, Math.min(2.6, +(currentScale + delta).toFixed(1)));
+  document.getElementById('zoom-level').textContent = Math.round(currentScale * 100) + '%';
+  queueRenderPage(currentPage);
+}
+
+// SECTION: 全文搜索
+function searchText() {
+  const kw = document.getElementById('search-input').value.trim();
+  if (!kw) return;
+  switchTab('search');
+  const panel = document.getElementById('search-panel');
+  if (pageTexts.length === 0) {
+    panel.innerHTML = '<div style="padding:12px;font-size:12px;color:var(--muted);">索引仍在构建中，请稍候再试...</div>';
+    return;
+  }
+  const results = [];
+  pageTexts.forEach(item => {
+    const idx = item.text.indexOf(kw);
+    if (idx !== -1) {
+      const start = Math.max(0, idx - 18);
+      const end = Math.min(item.text.length, idx + kw.length + 28);
+      const snippet = item.text.substring(start, end).replaceAll(kw, `<mark>${kw}</mark>`);
+      results.push({ page: item.page, snippet });
+    }
+  });
+  document.getElementById('res-count').textContent = results.length;
+  if (results.length === 0) {
+    panel.innerHTML = `<div style="padding:16px;text-align:center;font-size:12px;color:var(--muted);">未找到包含“${kw}”的内容</div>`;
+    return;
+  }
+  panel.innerHTML = results.map(r => `
+    <div class="search-result-item" onclick="goToPage(${r.page})">
+      <div class="res-head">第 ${r.page} 页</div>
+      <div>...${r.snippet}...</div>
+    </div>
+  `).join('');
+}
+
+function switchTab(tab) {
+  document.getElementById('tab-toc').classList.toggle('active', tab === 'toc');
+  document.getElementById('tab-search').classList.toggle('active', tab === 'search');
+  document.getElementById('toc-panel').style.display = tab === 'toc' ? 'block' : 'none';
+  document.getElementById('search-panel').style.display = tab === 'search' ? 'block' : 'none';
+}
+
+// SECTION: 本地文件选择
+function handleFileSelect(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function() { loadPDF(new Uint8Array(this.result)); };
+  reader.readAsArrayBuffer(file);
+}
+document.getElementById('file-input').addEventListener('change', handleFileSelect);
+
+// SECTION: 右侧排查记录
+function syncRightPanel() {
+  const rec = records[currentPage] || { status: '', note: '' };
+  document.getElementById('page-note').value = rec.note || '';
+  ['ok', 'bad', 'na'].forEach(k => document.getElementById('st-' + k).classList.remove('active'));
+  if (rec.status === '合格') document.getElementById('st-ok').classList.add('active');
+  if (rec.status === '存在隐患') document.getElementById('st-bad').classList.add('active');
+  if (rec.status === '不适用') document.getElementById('st-na').classList.add('active');
+}
+function setPageStatus(status) {
+  if (!records[currentPage]) records[currentPage] = { status: '', note: '' };
+  records[currentPage].status = records[currentPage].status === status ? '' : status;
+  saveCurrentRecord();
+  syncRightPanel();
+}
+function saveCurrentRecord() {
+  const note = document.getElementById('page-note').value;
+  if (!records[currentPage]) records[currentPage] = { status: '', note: '' };
+  records[currentPage].note = note;
+  if (!records[currentPage].status && !note.trim()) { delete records[currentPage]; }
+  localStorage.setItem('dg_safety_records_dust', JSON.stringify(records));
+  renderRecordList();
+}
+function saveMeta() { localStorage.setItem('dg_safety_company', document.getElementById('company-name').value); }
+function renderRecordList() {
+  const keys = Object.keys(records).sort((a, b) => Number(a) - Number(b));
+  document.getElementById('total-records').textContent = keys.length;
+  const container = document.getElementById('records-container');
+  if (keys.length === 0) {
+    container.innerHTML = '<div style="font-size:12px;color:var(--muted);text-align:center;padding:16px 0;">暂无记录，翻阅时可随时勾选状态</div>';
+    return;
+  }
+  container.innerHTML = keys.map(pg => {
+    const r = records[pg];
+    const cls = r.status === '存在隐患' ? 'tag-bad' : (r.status === '合格' ? 'tag-ok' : '');
+    return `
+      <div class="record-item" onclick="goToPage(${pg})">
+        <div style="display:flex;justify-content:space-between;margin-bottom:3px;">
+          <strong>第 ${pg} 页</strong>
+          <span class="${cls}">${r.status || '备注'}</span>
+        </div>
+        <div style="color:var(--muted);">${r.note || '（无详细备注）'}</div>
       </div>
     `;
-    container.appendChild(card);
+  }).join('');
+}
+function clearRecords() {
+  if (!confirm('确定要清空所有已记录的排查数据吗？')) return;
+  records = {};
+  localStorage.removeItem('dg_safety_records_dust');
+  syncRightPanel();
+  renderRecordList();
+}
+
+// SECTION: 导出 CSV 台账
+function exportCSV() {
+  const keys = Object.keys(records).sort((a, b) => Number(a) - Number(b));
+  if (keys.length === 0) { alert('当前还没有任何排查记录可导出！'); return; }
+  const company = document.getElementById('company-name').value || '未命名企业';
+  let csv = '\uFEFF受检企业,手册PDF页码,核查结论,隐患描述与备注,记录时间\n';
+  const now = new Date().toLocaleDateString();
+  keys.forEach(pg => {
+    const r = records[pg];
+    const noteEscaped = `"${(r.note || '').replace(/"/g, '""')}"`;
+    csv += `"${company}",${pg},"${r.status || '仅备注'}",${noteEscaped},${now}\n`;
   });
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = `${company}_粉尘涉爆隐患排查记录_${now}.csv`;
+  link.click();
 }
 
-function setCheck(id, val) {
-  checkState[id] = val;
-  saveState();
-}
-
-function resetChecks() {
-  if (confirm("确定要清空所有已勾选的核查记录吗？")) {
-    checkState = {};
-    saveState();
-    renderCards();
-  }
-}
-
-document.getElementById("tabBar").addEventListener("click", e => {
-  const btn = e.target.closest(".tab-btn");
-  if (!btn) return;
-  activeTab = btn.dataset.tab;
-  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-  btn.classList.add("active");
-  document.querySelectorAll(".section-panel").forEach(p => p.classList.remove("active"));
-  document.getElementById("panel-" + activeTab).classList.add("active");
-  renderCards();
-});
-
-document.getElementById("searchInput").addEventListener("input", () => {
-  const kw = document.getElementById("searchInput").value.trim();
-  if (kw && activeTab === "overview") {
-    activeTab = "major";
-    document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === "major"));
-    document.querySelectorAll(".section-panel").forEach(p => p.classList.toggle("active", p.id === "panel-major"));
-  }
-  renderCards();
-});
-
-renderCards();
-updateStats();
+// SECTION: 启动
+initUI();
+loadPDF('./manual.pdf');
 </script>
 </body>
 </html>
