@@ -1,1433 +1,1133 @@
 <!DOCTYPE html>
-
 <html lang="zh-CN">
-
 <head>
-
   <meta charset="UTF-8" />
-
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <link rel="icon" href="data:," />
   <title>东莞市工贸企业隐患排查操作手册（基础类）- 在线查阅与自查系统</title>
-
   <!-- 引入 PDF.js (CDN) -->
-
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-
   <style>
-
     :root {
-
       --primary: #1d4ed8;
-
       --primary-hover: #1e40af;
-
       --bg: #f1f5f9;
-
       --panel: #ffffff;
-
       --border: #e2e8f0;
-
       --text: #1e293b;
-
       --muted: #64748b;
-
       --danger: #dc2626;
-
       --success: #16a34a;
-
       --warning: #d97706;
-
+      --bottombar-h: 58px;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
+    html, body { max-width: 100%; }
     body {
-
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
-
       background: var(--bg);
-
       color: var(--text);
-
       height: 100vh;
-
+      height: 100dvh;
       display: flex;
-
       flex-direction: column;
-
       overflow: hidden;
-
     }
 
     /* 顶部导航栏 */
-
     header {
-
-      height: 56px;
-
+      min-height: 56px;
       background: #0f172a;
-
       color: #fff;
-
       display: flex;
-
       align-items: center;
-
       justify-content: space-between;
-
-      padding: 0 16px;
-
+      padding: 6px 16px;
       gap: 12px;
-
       flex-shrink: 0;
-
       box-shadow: 0 2px 6px rgba(0,0,0,0.15);
-
+      z-index: 30;
     }
-
     .brand {
-
       display: flex;
-
       align-items: center;
-
       gap: 10px;
-
       font-weight: 600;
-
       font-size: 15px;
-
+      min-width: 0;
+    }
+    .brand .brand-title {
       white-space: nowrap;
-
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-
     .brand span.badge {
-
       background: var(--primary);
-
       font-size: 12px;
-
       padding: 2px 8px;
-
       border-radius: 4px;
-
+      white-space: nowrap;
+      flex-shrink: 0;
     }
-
     .toolbar {
-
       display: flex;
-
       align-items: center;
-
       gap: 8px;
-
+      flex-shrink: 0;
     }
-
     .btn {
-
       background: #1e293b;
-
       color: #f8fafc;
-
       border: 1px solid #334155;
-
       padding: 6px 12px;
-
       border-radius: 6px;
-
       font-size: 13px;
-
       cursor: pointer;
-
       display: inline-flex;
-
       align-items: center;
-
+      justify-content: center;
       gap: 4px;
-
       transition: 0.15s;
-
+      font-family: inherit;
+      white-space: nowrap;
+      min-height: 36px;
     }
-
     .btn:hover { background: #334155; }
-
-    .btn-primary {
-
-      background: var(--primary);
-
-      border-color: var(--primary);
-
-    }
-
+    .btn-primary { background: var(--primary); border-color: var(--primary); }
     .btn-primary:hover { background: var(--primary-hover); }
-
-    .btn-success {
-
-      background: var(--success);
-
-      border-color: var(--success);
-
-    }
-
+    .btn-success { background: var(--success); border-color: var(--success); }
+    .btn.active-mode { background: var(--primary); border-color: #60a5fa; }
     .page-control {
-
       display: flex;
-
       align-items: center;
-
       gap: 6px;
-
       background: #1e293b;
-
       padding: 4px 10px;
-
       border-radius: 6px;
-
       font-size: 13px;
-
+      white-space: nowrap;
     }
-
     .page-control input {
-
       width: 48px;
-
       background: #0f172a;
-
       border: 1px solid #475569;
-
       color: #fff;
-
       text-align: center;
-
       border-radius: 4px;
-
       padding: 2px;
-
+      min-height: 28px;
     }
-
- 
+    .page-control .btn { min-height: 28px; padding: 2px 10px; }
+    #zoom-level { font-size: 12px; min-width: 42px; text-align: center; }
 
     /* 主体三栏布局 */
-
     .main-container {
-
       display: flex;
-
       flex: 1;
-
+      min-height: 0;
       overflow: hidden;
-
+      position: relative;
     }
-
- 
 
     /* 左侧目录与搜索栏 */
-
     aside.sidebar-left {
-
       width: 290px;
-
       background: var(--panel);
-
       border-right: 1px solid var(--border);
-
       display: flex;
-
       flex-direction: column;
-
       flex-shrink: 0;
-
+      min-height: 0;
     }
-
-    .search-box {
-
-      padding: 12px;
-
-      border-bottom: 1px solid var(--border);
-
-    }
-
-    .search-input-wrap {
-
-      display: flex;
-
-      gap: 6px;
-
-    }
-
-    .search-input-wrap input {
-
-      flex: 1;
-
-      padding: 7px 10px;
-
-      border: 1px solid var(--border);
-
-      border-radius: 6px;
-
-      font-size: 13px;
-
-      outline: none;
-
-    }
-
-    .search-input-wrap input:focus { border-color: var(--primary); }
-
-    .index-status {
-
-      font-size: 11px;
-
-      color: var(--muted);
-
-      margin-top: 6px;
-
-    }
-
-    .tabs {
-
-      display: flex;
-
-      border-bottom: 1px solid var(--border);
-
-    }
-
-    .tab {
-
-      flex: 1;
-
-      text-align: center;
-
-      padding: 9px;
-
-      font-size: 13px;
-
-      cursor: pointer;
-
-      color: var(--muted);
-
-      border-bottom: 2px solid transparent;
-
-    }
-
-    .tab.active {
-
-      color: var(--primary);
-
-      font-weight: 600;
-
-      border-bottom-color: var(--primary);
-
-    }
-
-    .nav-list {
-
-      flex: 1;
-
-      overflow-y: auto;
-
-      padding: 8px;
-
-    }
-
-    .nav-group-title {
-
-      font-size: 12px;
-
-      font-weight: 700;
-
-      color: var(--muted);
-
-      padding: 8px 8px 4px;
-
-      margin-top: 4px;
-
-    }
-
-    .nav-item {
-
-      padding: 8px 10px;
-
-      border-radius: 6px;
-
-      font-size: 13px;
-
-      cursor: pointer;
-
-      display: flex;
-
-      justify-content: space-between;
-
+    .drawer-head {
+      display: none;
       align-items: center;
-
-      margin-bottom: 2px;
-
-    }
-
-    .nav-item:hover { background: #f1f5f9; }
-
-    .nav-item.active {
-
-      background: #eff6ff;
-
-      color: var(--primary);
-
-      font-weight: 600;
-
-    }
-
-    .nav-item span.pg {
-
-      font-size: 11px;
-
-      color: var(--muted);
-
-      background: #f1f5f9;
-
-      padding: 1px 6px;
-
-      border-radius: 10px;
-
-    }
-
-    .search-result-item {
-
-      padding: 8px 10px;
-
+      justify-content: space-between;
+      padding: 10px 12px;
       border-bottom: 1px solid var(--border);
-
-      cursor: pointer;
-
-      font-size: 12px;
-
-    }
-
-    .search-result-item:hover { background: #f8fafc; }
-
-    .search-result-item .res-head {
-
       font-weight: 600;
-
-      color: var(--primary);
-
-      margin-bottom: 3px;
-
+      font-size: 14px;
     }
-
-    .search-result-item mark {
-
-      background: #fef08a;
-
-      padding: 0 2px;
-
+    .drawer-close {
+      width: 40px; height: 40px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: 8px;
+      font-size: 18px;
+      cursor: pointer;
+      color: var(--text);
+      flex-shrink: 0;
     }
-
- 
+    .search-box { padding: 12px; border-bottom: 1px solid var(--border); }
+    .search-input-wrap { display: flex; gap: 6px; }
+    .search-input-wrap input {
+      flex: 1;
+      min-width: 0;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 13px;
+      outline: none;
+      font-family: inherit;
+    }
+    .search-input-wrap input:focus { border-color: var(--primary); }
+    .index-status { font-size: 11px; color: var(--muted); margin-top: 6px; }
+    .tabs { display: flex; border-bottom: 1px solid var(--border); }
+    .tab {
+      flex: 1;
+      text-align: center;
+      padding: 9px;
+      font-size: 13px;
+      cursor: pointer;
+      color: var(--muted);
+      border: none;
+      border-bottom: 2px solid transparent;
+      background: none;
+      font-family: inherit;
+      min-height: 40px;
+    }
+    .tab.active { color: var(--primary); font-weight: 600; border-bottom-color: var(--primary); }
+    .nav-list { flex: 1; overflow-y: auto; padding: 8px; min-height: 0; -webkit-overflow-scrolling: touch; }
+    .nav-group-title { font-size: 12px; font-weight: 700; color: var(--muted); padding: 8px 8px 4px; margin-top: 4px; }
+    .nav-item {
+      padding: 9px 10px;
+      border-radius: 6px;
+      font-size: 13px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 2px;
+      min-height: 40px;
+    }
+    .nav-item:hover { background: #f1f5f9; }
+    .nav-item.active { background: #eff6ff; color: var(--primary); font-weight: 600; }
+    .nav-item span.pg {
+      font-size: 11px; color: var(--muted); background: #f1f5f9;
+      padding: 1px 6px; border-radius: 10px; flex-shrink: 0;
+    }
+    .search-result-item { padding: 9px 10px; border-bottom: 1px solid var(--border); cursor: pointer; font-size: 12px; line-height: 1.55; word-break: break-all; }
+    .search-result-item:hover { background: #f8fafc; }
+    .search-result-item .res-head { font-weight: 600; color: var(--primary); margin-bottom: 3px; }
+    .search-result-item mark { background: #fef08a; padding: 0 2px; }
+    .panel-hint { color: var(--muted); font-size: 12px; padding: 12px; text-align: center; line-height: 1.6; }
 
     /* 中间 PDF 预览画布区域 */
-
     main.pdf-viewer {
-
       flex: 1;
-
+      min-width: 0;
+      min-height: 0;
       background: #cbd5e1;
-
       overflow: auto;
-
       display: flex;
-
-      flex-direction: column;
-
-      align-items: center;
-
       padding: 20px;
-
       position: relative;
-
+      -webkit-overflow-scrolling: touch;
     }
-
     #canvas-wrapper {
-
       background: #fff;
-
       box-shadow: 0 4px 20px rgba(0,0,0,0.18);
-
       position: relative;
-
-    }
-
-    canvas { display: block; }
-
-    .empty-state {
-
       margin: auto;
-
-      text-align: center;
-
-      background: #fff;
-
-      padding: 36px 48px;
-
-      border-radius: 12px;
-
-      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
-
-      max-width: 460px;
-
+      flex-shrink: 0;
+      line-height: 0;
     }
-
+    canvas { display: block; }
+    .empty-state {
+      margin: auto;
+      text-align: center;
+      background: #fff;
+      padding: 36px 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+      width: min(92vw, 460px);
+    }
     .empty-state h3 { margin-bottom: 10px; font-size: 18px; }
-
-    .empty-state p { color: var(--muted); font-size: 13px; line-height: 1.6; margin-bottom: 18px; }
-
- 
+    .empty-state p { color: var(--muted); font-size: 13px; line-height: 1.7; margin-bottom: 18px; }
+    .empty-state .btn { padding: 10px 20px; font-size: 14px; min-height: 44px; }
 
     /* 右侧现场自查记录面板 */
-
     aside.sidebar-right {
-
       width: 320px;
-
       background: var(--panel);
-
       border-left: 1px solid var(--border);
-
       display: flex;
-
       flex-direction: column;
-
       flex-shrink: 0;
-
+      min-height: 0;
     }
-
     .check-header {
-
       padding: 12px 14px;
-
       border-bottom: 1px solid var(--border);
-
       font-weight: 600;
-
       font-size: 14px;
-
       display: flex;
-
       justify-content: space-between;
-
       align-items: center;
-
+      gap: 8px;
     }
-
+    .check-header .btn { padding: 4px 10px; font-size: 12px; }
     .check-body {
-
       padding: 14px;
-
       overflow-y: auto;
-
       flex: 1;
-
+      min-height: 0;
       display: flex;
-
       flex-direction: column;
-
       gap: 12px;
-
+      -webkit-overflow-scrolling: touch;
     }
-
-    .form-group label {
-
-      display: block;
-
-      font-size: 12px;
-
-      font-weight: 600;
-
-      color: var(--muted);
-
-      margin-bottom: 5px;
-
-    }
-
+    .form-group label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
     .form-group input, .form-group textarea, .form-group select {
-
       width: 100%;
-
-      padding: 7px 9px;
-
+      padding: 8px 9px;
       border: 1px solid var(--border);
-
       border-radius: 6px;
-
       font-size: 13px;
-
       font-family: inherit;
-
     }
-
-    .status-radios {
-
-      display: grid;
-
-      grid-template-columns: repeat(3, 1fr);
-
-      gap: 6px;
-
-    }
-
+    .status-radios { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
     .status-btn {
-
-      padding: 7px 4px;
-
+      padding: 8px 4px;
       text-align: center;
-
       border: 1px solid var(--border);
-
       border-radius: 6px;
-
       font-size: 12px;
-
       cursor: pointer;
-
       background: #f8fafc;
-
+      font-family: inherit;
+      color: var(--text);
+      min-height: 40px;
     }
-
     .status-btn.active.ok { background: #dcfce7; border-color: var(--success); color: var(--success); font-weight: 600; }
-
     .status-btn.active.bad { background: #fee2e2; border-color: var(--danger); color: var(--danger); font-weight: 600; }
-
     .status-btn.active.na { background: #e2e8f0; border-color: #64748b; color: #334155; font-weight: 600; }
-
-    .record-list {
-
-      border-top: 1px solid var(--border);
-
-      padding-top: 10px;
-
-      margin-top: 4px;
-
+    .record-list { border-top: 1px solid var(--border); padding-top: 10px; margin-top: 4px; }
+    .record-list-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .record-list-head .count-label { font-size: 12px; font-weight: 700; color: var(--muted); }
+    .clear-records {
+      font-size: 12px; color: var(--danger); cursor: pointer;
+      background: none; border: none; font-family: inherit;
+      padding: 8px 4px; min-height: 36px;
     }
-
     .record-item {
-
       background: #f8fafc;
-
       border: 1px solid var(--border);
-
       border-radius: 6px;
-
-      padding: 8px 10px;
-
+      padding: 9px 10px;
       margin-bottom: 8px;
-
       font-size: 12px;
-
       cursor: pointer;
-
+      line-height: 1.55;
+      word-break: break-all;
     }
-
     .record-item:hover { border-color: var(--primary); }
-
+    .record-item .rec-head { display: flex; justify-content: space-between; margin-bottom: 3px; }
+    .record-item .rec-note { color: var(--muted); }
     .tag-bad { color: var(--danger); font-weight: 700; }
-
     .tag-ok { color: var(--success); font-weight: 700; }
 
+    /* 抽屉遮罩与底部导航（仅手机显示） */
+    .scrim {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 40;
+    }
+    .scrim.show { display: block; }
+    .bottom-nav { display: none; }
+
+    /* 轻提示与确认框（替代 alert/confirm，沙盒 iframe 内可用） */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(var(--bottombar-h) + 18px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      transform: translateX(-50%) translateY(8px);
+      background: #0f172a;
+      color: #fff;
+      font-size: 13px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s, transform .2s;
+      z-index: 90;
+      max-width: 90vw;
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .modal-scrim {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      z-index: 80;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-scrim.show { display: flex; }
+    .modal-box {
+      background: #fff;
+      border-radius: 12px;
+      padding: 22px;
+      width: min(92vw, 360px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.25);
+    }
+    .modal-box p { font-size: 14px; line-height: 1.65; margin-bottom: 18px; }
+    .modal-actions { display: flex; gap: 10px; justify-content: flex-end; }
+    .modal-actions .btn { min-height: 42px; padding: 8px 18px; }
+    .btn-light { background: #f1f5f9; color: var(--text); border-color: var(--border); }
+    .btn-light:hover { background: #e2e8f0; }
+    .btn-danger { background: var(--danger); border-color: var(--danger); }
+    .btn-danger:hover { background: #b91c1c; }
+
+    /* 平板：侧栏收窄 */
+    @media (max-width: 1100px) {
+      aside.sidebar-left { width: 240px; }
+      aside.sidebar-right { width: 262px; }
+      .brand { font-size: 14px; }
+    }
+
+    /* 手机：抽屉 + 底部导航 */
+    @media (max-width: 860px) {
+      header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+        padding: 8px 10px;
+      }
+      .brand { font-size: 14px; }
+      .toolbar {
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 2px;
+      }
+      .toolbar::-webkit-scrollbar { display: none; }
+      .btn { min-height: 40px; padding: 7px 12px; }
+      .page-control { padding: 3px 8px; }
+      .page-control .btn { min-height: 34px; min-width: 38px; }
+      .page-control input { min-height: 34px; }
+      /* 输入框 16px 防 iOS 聚焦自动放大 */
+      input, textarea, select { font-size: 16px !important; }
+      .page-control input { font-size: 16px !important; width: 52px; }
+
+      aside.sidebar-left, aside.sidebar-right {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        height: 100vh;
+        height: 100dvh;
+        width: min(86vw, 340px);
+        z-index: 50;
+        box-shadow: 0 0 32px rgba(0,0,0,0.3);
+        transition: transform .25s ease;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      aside.sidebar-left { left: 0; transform: translateX(-105%); border-right: none; }
+      aside.sidebar-right { right: 0; transform: translateX(105%); border-left: none; }
+      aside.sidebar-left:not(.open), aside.sidebar-right:not(.open) {
+        visibility: hidden;
+        transition: transform .25s ease, visibility 0s linear .25s;
+      }
+      aside.sidebar-left.open, aside.sidebar-right.open { transform: translateX(0); visibility: visible; }
+      .drawer-head { display: flex; }
+      .check-header { padding-top: 8px; }
+
+      main.pdf-viewer {
+        padding: 10px 8px calc(var(--bottombar-h) + 22px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      .empty-state { padding: 26px 20px; }
+
+      .bottom-nav {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        position: fixed;
+        left: 0; right: 0; bottom: 0;
+        background: #0f172a;
+        z-index: 60;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+        box-shadow: 0 -2px 10px rgba(0,0,0,0.25);
+      }
+      .bottom-nav button {
+        background: none;
+        border: none;
+        color: #cbd5e1;
+        font-family: inherit;
+        font-size: 13px;
+        min-height: var(--bottombar-h);
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        position: relative;
+      }
+      .bottom-nav button .nav-ico { font-size: 19px; line-height: 1; }
+      .bottom-nav button.active { color: #fff; background: #1e293b; }
+      .bottom-nav .rec-badge {
+        position: absolute;
+        top: 6px;
+        left: calc(50% + 10px);
+        background: var(--danger);
+        color: #fff;
+        font-size: 10px;
+        font-weight: 700;
+        min-width: 17px;
+        height: 17px;
+        line-height: 17px;
+        border-radius: 9px;
+        padding: 0 4px;
+        display: block;
+        background: #475569;
+      }
+      .bottom-nav .rec-badge.has-records { background: var(--danger); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      aside.sidebar-left, aside.sidebar-right, .toast { transition: none; }
+    }
   </style>
-
 </head>
-
 <body>
 
- 
-
 <header>
-
   <div class="brand">
-
-    <span>东莞市工贸企业隐患排查操作手册（基础类）</span>
-
+    <span class="brand-title">东莞市工贸企业隐患排查操作手册（基础类）</span>
     <span class="badge">PDF 直读版</span>
-
   </div>
-
- 
 
   <div class="toolbar">
-
     <div class="page-control">
-
-      <button class="btn" onclick="prevPage()" style="padding:2px 8px;">◀</button>
-
+      <button class="btn" onclick="prevPage()" aria-label="上一页">◀</button>
       <span>第 <input type="number" id="page-num" value="1" min="1" onchange="jumpToInputPage()" /> / <span id="page-count">--</span> 页</span>
-
-      <button class="btn" onclick="nextPage()" style="padding:2px 8px;">▶</button>
-
+      <button class="btn" onclick="nextPage()" aria-label="下一页">▶</button>
     </div>
-
- 
 
     <button class="btn" onclick="changeZoom(-0.2)">缩小 -</button>
-
-    <span id="zoom-level" style="font-size:12px;min-width:42px;text-align:center;">120%</span>
-
+    <span id="zoom-level">—</span>
     <button class="btn" onclick="changeZoom(0.2)">放大 +</button>
-
- 
+    <button class="btn active-mode" id="fit-btn" onclick="setFitWidth()">适宽</button>
 
     <label class="btn btn-primary" style="cursor:pointer;">
-
       📂 打开本地 PDF
-
       <input type="file" id="file-input" accept="application/pdf" style="display:none;" />
-
     </label>
-
   </div>
-
 </header>
 
- 
-
 <div class="main-container">
-
   <!-- 左侧导航与检索 -->
-
-  <aside class="sidebar-left">
-
-    <div class="search-box">
-
-      <div class="search-input-wrap">
-
-        <input type="text" id="search-input" placeholder="搜索关键词（如：乙炔、配电房）..." onkeydown="if(event.key==='Enter') searchText()" />
-
-        <button class="btn btn-primary" onclick="searchText()">搜索</button>
-
-      </div>
-
-      <div class="index-status" id="index-status">正在等待加载 PDF...</div>
-
+  <aside class="sidebar-left" id="sidebar-left">
+    <div class="drawer-head">
+      <span>目录与搜索</span>
+      <button class="drawer-close" onclick="closeDrawers()" aria-label="关闭目录">✕</button>
     </div>
-
- 
+    <div class="search-box">
+      <div class="search-input-wrap">
+        <input type="text" id="search-input" placeholder="搜索关键词（如：乙炔、配电房）..." onkeydown="if(event.key==='Enter') searchText()" />
+        <button class="btn btn-primary" onclick="searchText()">搜索</button>
+      </div>
+      <div class="index-status" id="index-status">正在等待加载 PDF...</div>
+    </div>
 
     <div class="tabs">
-
-      <div class="tab active" id="tab-toc" onclick="switchTab('toc')">手册目录</div>
-
-      <div class="tab" id="tab-search" onclick="switchTab('search')">搜索结果 (<span id="res-count">0</span>)</div>
-
+      <button class="tab active" id="tab-toc" onclick="switchTab('toc')">手册目录</button>
+      <button class="tab" id="tab-search" onclick="switchTab('search')">搜索结果 (<span id="res-count">0</span>)</button>
     </div>
-
- 
 
     <div class="nav-list" id="toc-panel">
-
       <!-- 目录由 JS 渲染 -->
-
     </div>
-
     <div class="nav-list" id="search-panel" style="display:none;">
-
-      <div style="color:var(--muted);font-size:12px;padding:12px;text-align:center;">输入关键词并回车检索全书</div>
-
+      <div class="panel-hint">输入关键词并回车检索全书</div>
     </div>
-
   </aside>
-
- 
 
   <!-- 中间 PDF 渲染区 -->
-
   <main class="pdf-viewer" id="viewer-container">
-
     <div class="empty-state" id="fallback-box" style="display:none;">
-
       <h3>未自动检测到同目录 manual.pdf</h3>
-
       <p>
-
         如果您是直接双击打开本 HTML 文件，受浏览器安全策略限制无法自动读取同目录文件。<br/>
-
         请点击下方按钮直接选择《东莞市工贸企业隐患排查操作手册（基础类）.pdf》，或将本网页部署到 Web 服务器（如 Nginx / Apache / 虚拟主机）。
-
       </p>
-
-      <label class="btn btn-primary" style="padding:10px 20px;font-size:14px;">
-
+      <label class="btn btn-primary">
         选择 PDF 文件立即浏览
-
         <input type="file" accept="application/pdf" onchange="handleFileSelect(event)" style="display:none;" />
-
       </label>
-
     </div>
-
- 
 
     <div id="canvas-wrapper" style="display:none;">
-
       <canvas id="pdf-canvas"></canvas>
-
     </div>
-
   </main>
 
- 
-
   <!-- 右侧现场隐患自查随手记 -->
-
-  <aside class="sidebar-right">
-
-    <div class="check-header">
-
-      <span>📋 当前页排查记录</span>
-
-      <button class="btn btn-success" onclick="exportCSV()" style="padding:4px 8px;font-size:12px;">导出台账</button>
-
+  <aside class="sidebar-right" id="sidebar-right">
+    <div class="drawer-head">
+      <span>排查记录</span>
+      <button class="drawer-close" onclick="closeDrawers()" aria-label="关闭记录">✕</button>
     </div>
-
+    <div class="check-header">
+      <span>📋 当前页排查记录</span>
+      <button class="btn btn-success" onclick="exportCSV()">导出台账</button>
+    </div>
     <div class="check-body">
-
       <div class="form-group">
-
         <label>企业/车间名称</label>
-
         <input type="text" id="company-name" placeholder="输入受检企业或车间名称" onchange="saveMeta()" />
-
       </div>
 
- 
-
       <div class="form-group">
-
         <label>第 <span id="record-page-label">1</span> 页核查结论</label>
-
         <div class="status-radios">
-
-          <div class="status-btn ok" id="st-ok" onclick="setPageStatus('合格')">✅ 合格</div>
-
-          <div class="status-btn bad" id="st-bad" onclick="setPageStatus('存在隐患')">❌ 存在隐患</div>
-
-          <div class="status-btn na" id="st-na" onclick="setPageStatus('不适用')">➖ 不适用</div>
-
+          <button type="button" class="status-btn ok" id="st-ok" onclick="setPageStatus('合格')">✅ 合格</button>
+          <button type="button" class="status-btn bad" id="st-bad" onclick="setPageStatus('存在隐患')">❌ 存在隐患</button>
+          <button type="button" class="status-btn na" id="st-na" onclick="setPageStatus('不适用')">➖ 不适用</button>
         </div>
-
       </div>
-
- 
 
       <div class="form-group">
-
         <label>隐患描述 / 现场备注</label>
-
         <textarea id="page-note" rows="3" placeholder="记录现场具体位置、隐患详情或整改要求..." oninput="saveCurrentRecord()"></textarea>
-
       </div>
-
- 
 
       <div class="record-list">
-
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-
-          <span style="font-size:12px;font-weight:700;color:var(--muted);">已记录条目 (<span id="total-records">0</span>)</span>
-
-          <span style="font-size:11px;color:var(--danger);cursor:pointer;" onclick="clearRecords()">清空记录</span>
-
+        <div class="record-list-head">
+          <span class="count-label">已记录条目 (<span id="total-records">0</span>)</span>
+          <button class="clear-records" onclick="clearRecords()">清空记录</button>
         </div>
-
         <div id="records-container"></div>
-
       </div>
-
     </div>
-
   </aside>
-
 </div>
 
- 
+<!-- 手机抽屉遮罩 -->
+<div class="scrim" id="scrim" onclick="closeDrawers()"></div>
+
+<!-- 手机底部导航 -->
+<nav class="bottom-nav" id="bottom-nav">
+  <button id="bn-toc" onclick="openDrawer('left')">
+    <span class="nav-ico">☰</span><span>目录/搜索</span>
+  </button>
+  <button id="bn-manual" class="active" onclick="closeDrawers()">
+    <span class="nav-ico">📖</span><span>手册</span>
+  </button>
+  <button id="bn-record" onclick="openDrawer('right')">
+    <span class="nav-ico">📋</span><span>记录</span>
+    <span class="rec-badge" id="rec-badge">0</span>
+  </button>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<div class="modal-scrim" id="confirm-modal">
+  <div class="modal-box">
+    <p id="confirm-text">确定要清空所有已记录的排查数据吗？</p>
+    <div class="modal-actions">
+      <button class="btn btn-light" onclick="hideConfirm()">取消</button>
+      <button class="btn btn-danger" onclick="confirmClear()">确定清空</button>
+    </div>
+  </div>
+</div>
 
 <script>
-
   // 配置 PDF.js Worker
-
-  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-
- 
+  if (window.pdfjsLib) {
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  }
 
   // 手册核心目录映射（PDF实际页码 = 手册页码 + 3）
-
   const MANUAL_TOC = [
-
     { group: "总则与基础指引", items: [
-
       { title: "封面与目录", page: 1 },
-
       { title: "一、编制说明与依据", page: 4 },
-
       { title: "二、术语和定义（气瓶/危化柜/PPE/消防）", page: 7 },
-
       { title: "三、检查流程", page: 27 },
-
       { title: "四、企业迎检材料清单（12项）", page: 28 },
-
       { title: "五、排查要点概述", page: 29 }
-
     ]},
-
     { group: "六、(一) 安全基础管理排查指引表", items: [
-
       { title: "1~3. 组织机构、管理职责与责任制", page: 30 },
-
       { title: "4~6. 安全投入、主要负责人职责与制度", page: 33 },
-
       { title: "7~10. 三级教育、持证上岗与特种作业", page: 36 },
-
       { title: "11~14. 应急预案演练、劳保与隐患台账", page: 38 }
-
     ]},
-
     { group: "六、(二) 现场安全管理排查指引表", items: [
-
       { title: "2.1 危险化学品使用储存（通用与仓库）", page: 42 },
-
       { title: "2.1.4 危化品作业安全与洗眼器", page: 70 },
-
       { title: "2.1.5 可燃气体检测报警装置", page: 77 },
-
       { title: "2.2 易燃易爆场所用电安全", page: 82 },
-
       { title: "2.3 工业管道识别色与危化品标识", page: 85 },
-
       { title: "2.4 气瓶管理（存储、搬运与使用）", page: 87 },
-
       { title: "2.5 设备防护（防护罩/联锁/急停/钢梯）", page: 115 },
-
       { title: "2.6 消防电气（疏散照明/出口/灭火器）", page: 134 },
-
       { title: "2.7 供配电（挡鼠板/绝缘垫/跨接/临时电）", page: 142 }
-
     ]}
-
   ];
 
- 
-
   let pdfDoc = null;
-
   let currentPage = 1;
-
   let currentScale = 1.2;
-
+  let fitMode = true; // 默认适宽：整页宽度完整显示
   let pageRendering = false;
-
   let pageNumPending = null;
-
   let pageTexts = []; // 全文索引缓存
+  let loadToken = 0;  // 防止旧文档索引串入新文档
+  let records = {};
+  try { records = JSON.parse(localStorage.getItem('dg_safety_records') || '{}'); } catch (e) { records = {}; }
 
-  let records = JSON.parse(localStorage.getItem('dg_safety_records') || '{}');
+  function escapeHtml(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
 
- 
+  let toastTimer = null;
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+  }
 
   // 初始化目录与缓存
-
   function initUI() {
-
     const tocPanel = document.getElementById('toc-panel');
-
     tocPanel.innerHTML = MANUAL_TOC.map(sec => `
-
-      <div class="nav-group-title">${sec.group}</div>
-
+      <div class="nav-group-title">${escapeHtml(sec.group)}</div>
       ${sec.items.map(item => `
-
         <div class="nav-item" data-page="${item.page}" onclick="goToPage(${item.page})">
-
-          <span>${item.title}</span>
-
+          <span>${escapeHtml(item.title)}</span>
           <span class="pg">P.${item.page}</span>
-
         </div>
-
       `).join('')}
-
     `).join('');
 
- 
-
-    document.getElementById('company-name').value = localStorage.getItem('dg_safety_company') || '';
-
+    try { document.getElementById('company-name').value = localStorage.getItem('dg_safety_company') || ''; } catch (e) {}
     renderRecordList();
-
+    updateZoomLabel();
   }
-
- 
 
   // 加载 PDF
-
   async function loadPDF(source) {
+    const token = ++loadToken;
+    // 重置页码与搜索索引
+    currentPage = 1;
+    pageTexts = [];
+    document.getElementById('res-count').textContent = '0';
+    document.getElementById('search-panel').innerHTML = '<div class="panel-hint">输入关键词并回车检索全书</div>';
+    document.getElementById('page-num').value = 1;
+    document.getElementById('record-page-label').textContent = '1';
 
+    if (!window.pdfjsLib) {
+      document.getElementById('fallback-box').style.display = 'block';
+      document.getElementById('index-status').textContent = 'PDF.js 加载失败，请检查网络后刷新';
+      return;
+    }
     try {
-
       document.getElementById('fallback-box').style.display = 'none';
-
       document.getElementById('index-status').textContent = '正在加载 PDF 文档...';
-
       const loadingTask = pdfjsLib.getDocument(source);
-
-      pdfDoc = await loadingTask.promise;
-
+      const doc = await loadingTask.promise;
+      if (token !== loadToken) { doc.destroy(); return; }
+      if (pdfDoc) { try { pdfDoc.destroy(); } catch (e) {} }
+      pdfDoc = doc;
       document.getElementById('page-count').textContent = pdfDoc.numPages;
-
       document.getElementById('page-num').max = pdfDoc.numPages;
-
       document.getElementById('canvas-wrapper').style.display = 'block';
 
-      
-
       renderPage(1);
-
-      buildSearchIndex();
-
+      buildSearchIndex(token);
     } catch (err) {
-
+      if (token !== loadToken) return;
       console.warn('自动加载失败，显示手动选择界面:', err);
-
       document.getElementById('fallback-box').style.display = 'block';
-
+      document.getElementById('canvas-wrapper').style.display = 'none';
       document.getElementById('index-status').textContent = '请手动选择 PDF 文件';
-
     }
-
   }
-
- 
 
   // 后台异步提取全书文字以支持全文检索
-
-  async function buildSearchIndex() {
-
-    pageTexts = [];
-
-    const total = pdfDoc.numPages;
-
+  async function buildSearchIndex(token) {
+    const doc = pdfDoc;
+    const total = doc.numPages;
+    const texts = [];
     for (let i = 1; i <= total; i++) {
-
-      const page = await pdfDoc.getPage(i);
-
-      const textContent = await page.getTextContent();
-
-      const str = textContent.items.map(item => item.str).join('');
-
-      pageTexts.push({ page: i, text: str });
-
-      if (i % 15 === 0 || i === total) {
-
-        document.getElementById('index-status').textContent = `全文索引已就绪 (${i}/${total} 页)`;
-
+      if (token !== loadToken) return;
+      try {
+        const page = await doc.getPage(i);
+        const textContent = await page.getTextContent();
+        const str = textContent.items.map(item => item.str).join('');
+        texts.push({ page: i, text: str });
+      } catch (e) {
+        texts.push({ page: i, text: '' });
       }
-
+      if (i % 15 === 0 || i === total) {
+        document.getElementById('index-status').textContent = `全文索引已就绪 (${i}/${total} 页)`;
+      }
     }
-
+    if (token === loadToken) pageTexts = texts;
   }
 
- 
+  // 阅读区可用宽度（扣除左右内边距）
+  function viewerAvailWidth() {
+    const viewer = document.getElementById('viewer-container');
+    const cs = getComputedStyle(viewer);
+    return Math.max(120, viewer.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight));
+  }
+
+  function updateZoomLabel() {
+    document.getElementById('zoom-level').textContent =
+      pdfDoc ? Math.round(currentScale * 100) + '%' : '—';
+    document.getElementById('fit-btn').classList.toggle('active-mode', fitMode);
+  }
 
   // 渲染指定页码
-
   function renderPage(num) {
-
+    if (!pdfDoc) return;
     pageRendering = true;
-
-    pdfDoc.getPage(num).then(page => {
-
-      const viewport = page.getViewport({ scale: currentScale });
-
+    const doc = pdfDoc;
+    doc.getPage(num).then(page => {
+      if (doc !== pdfDoc) { pageRendering = false; return; }
+      let scale = currentScale;
+      if (fitMode) {
+        const base = page.getViewport({ scale: 1 });
+        scale = viewerAvailWidth() / base.width;
+        currentScale = scale;
+      }
+      const viewport = page.getViewport({ scale: scale });
       const canvas = document.getElementById('pdf-canvas');
-
       const ctx = canvas.getContext('2d');
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(viewport.width * dpr);
+      canvas.height = Math.floor(viewport.height * dpr);
+      canvas.style.width = viewport.width + 'px';
+      canvas.style.height = viewport.height + 'px';
 
-      canvas.height = viewport.height;
-
-      canvas.width = viewport.width;
-
- 
-
-      const renderTask = page.render({ canvasContext: ctx, viewport: viewport });
-
-      renderTask.promise.then(() => {
-
-        pageRendering = false;
-
-        if (pageNumPending !== null) {
-
-          renderPage(pageNumPending);
-
-          pageNumPending = null;
-
-        }
-
+      const renderTask = page.render({
+        canvasContext: ctx,
+        viewport: viewport,
+        transform: dpr !== 1 ? [dpr, 0, 0, dpr, 0, 0] : null
       });
-
+      return renderTask.promise;
+    }).then(() => {
+      pageRendering = false;
+      updateZoomLabel();
+      if (pageNumPending !== null) {
+        const next = pageNumPending;
+        pageNumPending = null;
+        renderPage(next);
+      }
+    }).catch(err => {
+      // 渲染失败复位状态，避免卡死
+      console.warn('页面渲染失败:', err);
+      pageRendering = false;
+      if (pageNumPending !== null) {
+        const next = pageNumPending;
+        pageNumPending = null;
+        renderPage(next);
+      }
     });
-
- 
 
     currentPage = num;
-
     document.getElementById('page-num').value = num;
-
     document.getElementById('record-page-label').textContent = num;
-
     document.getElementById('viewer-container').scrollTop = 0;
-
+    document.getElementById('viewer-container').scrollLeft = 0;
     syncRightPanel();
-
+    syncTocActive();
   }
-
- 
 
   function queueRenderPage(num) {
-
     if (pageRendering) {
-
       pageNumPending = num;
-
     } else {
-
       renderPage(num);
-
     }
-
   }
 
- 
+  // 目录当前章节高亮（最后一个起始页 <= 当前页的条目）
+  function syncTocActive() {
+    let activePage = null;
+    MANUAL_TOC.forEach(sec => sec.items.forEach(item => {
+      if (item.page <= currentPage) activePage = item.page;
+    }));
+    document.querySelectorAll('.nav-item').forEach(el => {
+      el.classList.toggle('active', Number(el.dataset.page) === activePage);
+    });
+  }
 
   function goToPage(num) {
-
-    if (!pdfDoc) return;
-
+    if (!pdfDoc) { showToast('请先打开 PDF 文件'); return; }
     const target = Math.max(1, Math.min(pdfDoc.numPages, parseInt(num, 10) || 1));
-
     queueRenderPage(target);
-
+    closeDrawers(); // 手机上跳页后回到手册
   }
-
- 
 
   function prevPage() { if (currentPage > 1) goToPage(currentPage - 1); }
-
   function nextPage() { if (pdfDoc && currentPage < pdfDoc.numPages) goToPage(currentPage + 1); }
-
   function jumpToInputPage() { goToPage(document.getElementById('page-num').value); }
 
- 
-
   function changeZoom(delta) {
-
     if (!pdfDoc) return;
-
-    currentScale = Math.max(0.6, Math.min(2.6, +(currentScale + delta).toFixed(1)));
-
-    document.getElementById('zoom-level').textContent = Math.round(currentScale * 100) + '%';
-
+    fitMode = false; // 放大/缩小退出适宽模式
+    currentScale = Math.max(0.3, Math.min(4, +(currentScale + delta).toFixed(2)));
+    updateZoomLabel();
     queueRenderPage(currentPage);
-
   }
 
- 
+  function setFitWidth() {
+    fitMode = true;
+    updateZoomLabel();
+    if (pdfDoc) queueRenderPage(currentPage);
+  }
+
+  // 窗口尺寸变化（含横竖屏切换）时，适宽模式自动重渲染
+  let resizeTimer = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      if (fitMode && pdfDoc) queueRenderPage(currentPage);
+    }, 180);
+  });
+
+  // 键盘左右箭头翻页（输入框内不触发）
+  document.addEventListener('keydown', e => {
+    const tag = (e.target && e.target.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if (e.key === 'ArrowLeft') prevPage();
+    else if (e.key === 'ArrowRight') nextPage();
+    else if (e.key === 'Escape') { closeDrawers(); hideConfirm(); }
+  });
+
+  // 适宽时左右滑动翻页；放大状态下滑动为平移，不翻页
+  (function initSwipe() {
+    const viewer = document.getElementById('viewer-container');
+    let startX = 0, startY = 0, tracking = false;
+    viewer.addEventListener('touchstart', e => {
+      if (e.touches.length !== 1) { tracking = false; return; }
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+      tracking = true;
+    }, { passive: true });
+    viewer.addEventListener('touchend', e => {
+      if (!tracking || !fitMode || !pdfDoc) return;
+      tracking = false;
+      const t = e.changedTouches[0];
+      const dx = t.clientX - startX;
+      const dy = t.clientY - startY;
+      if (Math.abs(dx) > 60 && Math.abs(dy) < 50) {
+        if (dx < 0) nextPage(); else prevPage();
+      }
+    }, { passive: true });
+  })();
+
+  // 手机抽屉开合
+  function syncDrawerInert() {
+    // 手机上关闭的抽屉设为 inert，避免键盘/读屏进入离画布内容；桌面三栏永不 inert
+    const mobile = window.matchMedia('(max-width: 860px)').matches;
+    ['sidebar-left', 'sidebar-right'].forEach(id => {
+      const el = document.getElementById(id);
+      el.inert = mobile && !el.classList.contains('open');
+    });
+  }
+  function openDrawer(side) {
+    document.getElementById('sidebar-left').classList.toggle('open', side === 'left');
+    document.getElementById('sidebar-right').classList.toggle('open', side === 'right');
+    document.getElementById('scrim').classList.add('show');
+    syncBottomNav(side);
+    syncDrawerInert();
+  }
+  function closeDrawers() {
+    document.getElementById('sidebar-left').classList.remove('open');
+    document.getElementById('sidebar-right').classList.remove('open');
+    document.getElementById('scrim').classList.remove('show');
+    syncBottomNav('manual');
+    syncDrawerInert();
+  }
+  window.addEventListener('resize', syncDrawerInert);
+  function syncBottomNav(which) {
+    document.getElementById('bn-toc').classList.toggle('active', which === 'left');
+    document.getElementById('bn-manual').classList.toggle('active', which === 'manual');
+    document.getElementById('bn-record').classList.toggle('active', which === 'right');
+  }
 
   // 全文搜索
-
   function searchText() {
-
     const kw = document.getElementById('search-input').value.trim();
-
     if (!kw) return;
-
     switchTab('search');
-
     const panel = document.getElementById('search-panel');
-
-    if (pageTexts.length === 0) {
-
-      panel.innerHTML = '<div style="padding:12px;font-size:12px;color:var(--muted);">索引仍在构建中，请稍候再试...</div>';
-
+    if (!pdfDoc) {
+      panel.innerHTML = '<div class="panel-hint">请先打开 PDF 文件再搜索</div>';
       return;
-
     }
-
- 
+    if (pageTexts.length === 0) {
+      panel.innerHTML = '<div class="panel-hint">索引仍在构建中，请稍候再试...</div>';
+      return;
+    }
 
     const results = [];
-
     pageTexts.forEach(item => {
-
       const idx = item.text.indexOf(kw);
-
       if (idx !== -1) {
-
         const start = Math.max(0, idx - 18);
-
         const end = Math.min(item.text.length, idx + kw.length + 28);
-
-        const snippet = item.text.substring(start, end).replaceAll(kw, `<mark>${kw}</mark>`);
-
+        // 先转义 HTML，再高亮关键词
+        const snippet = escapeHtml(item.text.substring(start, end))
+          .split(escapeHtml(kw)).join(`<mark>${escapeHtml(kw)}</mark>`);
         results.push({ page: item.page, snippet });
-
       }
-
     });
-
- 
 
     document.getElementById('res-count').textContent = results.length;
-
     if (results.length === 0) {
-
-      panel.innerHTML = `<div style="padding:16px;text-align:center;font-size:12px;color:var(--muted);">未找到包含“${kw}”的内容</div>`;
-
+      panel.innerHTML = `<div class="panel-hint">未找到包含“${escapeHtml(kw)}”的内容</div>`;
       return;
-
     }
-
- 
 
     panel.innerHTML = results.map(r => `
-
       <div class="search-result-item" onclick="goToPage(${r.page})">
-
         <div class="res-head">第 ${r.page} 页</div>
-
         <div>...${r.snippet}...</div>
-
       </div>
-
     `).join('');
-
   }
-
- 
 
   function switchTab(tab) {
-
     document.getElementById('tab-toc').classList.toggle('active', tab === 'toc');
-
     document.getElementById('tab-search').classList.toggle('active', tab === 'search');
-
     document.getElementById('toc-panel').style.display = tab === 'toc' ? 'block' : 'none';
-
     document.getElementById('search-panel').style.display = tab === 'search' ? 'block' : 'none';
-
   }
-
- 
 
   // 本地文件选择
-
   function handleFileSelect(e) {
-
     const file = e.target.files[0];
-
     if (!file) return;
-
     const reader = new FileReader();
-
     reader.onload = function() {
-
       loadPDF(new Uint8Array(this.result));
-
+      closeDrawers();
     };
-
     reader.readAsArrayBuffer(file);
-
+    e.target.value = '';
   }
-
   document.getElementById('file-input').addEventListener('change', handleFileSelect);
 
- 
-
   // 右侧排查记录逻辑
-
   function syncRightPanel() {
-
     const rec = records[currentPage] || { status: '', note: '' };
-
     document.getElementById('page-note').value = rec.note || '';
-
     ['ok', 'bad', 'na'].forEach(k => document.getElementById('st-' + k).classList.remove('active'));
-
     if (rec.status === '合格') document.getElementById('st-ok').classList.add('active');
-
     if (rec.status === '存在隐患') document.getElementById('st-bad').classList.add('active');
-
     if (rec.status === '不适用') document.getElementById('st-na').classList.add('active');
-
   }
-
- 
 
   function setPageStatus(status) {
-
     if (!records[currentPage]) records[currentPage] = { status: '', note: '' };
-
     records[currentPage].status = records[currentPage].status === status ? '' : status;
-
     saveCurrentRecord();
-
     syncRightPanel();
-
   }
-
- 
 
   function saveCurrentRecord() {
-
     const note = document.getElementById('page-note').value;
-
     if (!records[currentPage]) records[currentPage] = { status: '', note: '' };
-
     records[currentPage].note = note;
-
     if (!records[currentPage].status && !note.trim()) {
-
       delete records[currentPage];
-
     }
-
-    localStorage.setItem('dg_safety_records', JSON.stringify(records));
-
+    try { localStorage.setItem('dg_safety_records', JSON.stringify(records)); } catch (e) {}
     renderRecordList();
-
   }
-
- 
 
   function saveMeta() {
-
-    localStorage.setItem('dg_safety_company', document.getElementById('company-name').value);
-
+    try { localStorage.setItem('dg_safety_company', document.getElementById('company-name').value); } catch (e) {}
   }
-
- 
 
   function renderRecordList() {
-
     const keys = Object.keys(records).sort((a, b) => Number(a) - Number(b));
-
     document.getElementById('total-records').textContent = keys.length;
-
+    const badge = document.getElementById('rec-badge');
+    badge.textContent = keys.length;
+    badge.classList.toggle('has-records', keys.length > 0);
     const container = document.getElementById('records-container');
-
     if (keys.length === 0) {
-
-      container.innerHTML = '<div style="font-size:12px;color:var(--muted);text-align:center;padding:16px 0;">暂无记录，翻阅时可随时勾选状态</div>';
-
+      container.innerHTML = '<div class="panel-hint">暂无记录，翻阅时可随时勾选状态</div>';
       return;
-
     }
-
     container.innerHTML = keys.map(pg => {
-
       const r = records[pg];
-
       const cls = r.status === '存在隐患' ? 'tag-bad' : (r.status === '合格' ? 'tag-ok' : '');
-
       return `
-
         <div class="record-item" onclick="goToPage(${pg})">
-
-          <div style="display:flex;justify-content:space-between;margin-bottom:3px;">
-
+          <div class="rec-head">
             <strong>第 ${pg} 页</strong>
-
-            <span class="${cls}">${r.status || '备注'}</span>
-
+            <span class="${cls}">${escapeHtml(r.status || '备注')}</span>
           </div>
-
-          <div style="color:var(--muted);">${r.note || '（无详细备注）'}</div>
-
+          <div class="rec-note">${escapeHtml(r.note || '（无详细备注）')}</div>
         </div>
-
       `;
-
     }).join('');
-
   }
-
- 
 
   function clearRecords() {
-
-    if (!confirm('确定要清空所有已记录的排查数据吗？')) return;
-
-    records = {};
-
-    localStorage.removeItem('dg_safety_records');
-
-    syncRightPanel();
-
-    renderRecordList();
-
+    if (Object.keys(records).length === 0) { showToast('当前没有记录可清空'); return; }
+    document.getElementById('confirm-modal').classList.add('show');
   }
-
- 
+  function hideConfirm() {
+    document.getElementById('confirm-modal').classList.remove('show');
+  }
+  function confirmClear() {
+    records = {};
+    try { localStorage.removeItem('dg_safety_records'); } catch (e) {}
+    hideConfirm();
+    syncRightPanel();
+    renderRecordList();
+    showToast('排查记录已清空');
+  }
 
   // 导出 CSV 台账
-
   function exportCSV() {
-
     const keys = Object.keys(records).sort((a, b) => Number(a) - Number(b));
-
     if (keys.length === 0) {
-
-      alert('当前还没有任何排查记录可导出！');
-
+      showToast('当前还没有任何排查记录可导出！');
       return;
-
     }
-
     const company = document.getElementById('company-name').value || '未命名企业';
-
     let csv = '\uFEFF受检企业,手册PDF页码,核查结论,隐患描述与备注,记录时间\n';
-
     const now = new Date().toLocaleDateString();
-
     keys.forEach(pg => {
-
       const r = records[pg];
-
       const noteEscaped = `"${(r.note || '').replace(/"/g, '""')}"`;
-
-      csv += `"${company}",${pg},"${r.status || '仅备注'}",${noteEscaped},${now}\n`;
-
+      csv += `"${company.replace(/"/g, '""')}",${pg},"${r.status || '仅备注'}",${noteEscaped},${now}\n`;
     });
 
- 
-
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-
     const link = document.createElement('a');
-
     link.href = URL.createObjectURL(blob);
-
     link.download = `${company}_隐患排查记录_${now}.csv`;
-
+    document.body.appendChild(link);
     link.click();
-
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(link.href), 4000);
+    showToast('台账 CSV 已导出');
   }
 
- 
-
   // 启动
-
   initUI();
-
+  syncDrawerInert();
   loadPDF('./manual.pdf');
-
 </script>
-
 </body>
-
 </html>
